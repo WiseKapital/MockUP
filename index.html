@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Brand Performance Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+    <style>
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #ffffff;
+            color: #080e2c;
+        }
+
+        .card-border {
+            border: 1px solid #e6e9f5;
+            box-shadow: 0 1px 2px rgba(16, 24, 64, 0.03);
+        }
+
+        .topbar-bg {
+            background-color: #f3f4fe;
+            border-bottom: 1px solid #eceefa;
+        }
+
+        .search-bg {
+            background-color: #e6e9fb;
+        }
+
+        .table-grid th,
+        .table-grid td {
+            border-right: 1px solid #e3e7f5;
+        }
+
+        .table-grid th:last-child,
+        .table-grid td:last-child {
+            border-right: none;
+        }
+
+        .table-grid tr {
+            border-bottom: 1px solid #e3e7f5;
+        }
+
+        .table-grid tbody tr:last-child {
+            border-bottom: none;
+        }
+    </style>
+</head>
+
+<body class="antialiased min-h-screen flex flex-col">
+
+    <!-- Top Navigation Bar -->
+    <header class="topbar-bg w-full sticky top-0 z-30">
+        <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+            <!-- Search Input -->
+            <div class="relative flex-1 max-w-[460px]">
+                <svg class="w-4 h-4 text-[#16204c] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none"
+                    fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <circle cx="11" cy="11" r="7.5" />
+                    <path stroke-linecap="round" d="M20 20l-4-4" />
+                </svg>
+                <input id="searchInput" type="text" placeholder="Search reports, campaigns..."
+                    class="search-bg w-full h-10 pl-11 pr-4 rounded-lg text-sm text-[#0f172a] placeholder-[#4a5580] focus:outline-none focus:ring-2 focus:ring-[#6e56f8]/30 transition" />
+            </div>
+
+            <!-- Right Controls -->
+            <div class="flex items-center gap-3 shrink-0">
+                <!-- Date Range Dropdown -->
+                <div class="relative">
+                    <button id="dateDropdownBtn" type="button"
+                        class="flex items-center gap-2 bg-white border border-[#dce1f2] hover:border-[#c3cbea] text-[#080e2c] text-sm font-medium h-10 px-3.5 rounded-lg shadow-sm transition">
+                        <svg class="w-4 h-4 text-[#16204c]" fill="none" stroke="currentColor" stroke-width="1.8"
+                            viewBox="0 0 24 24">
+                            <rect x="3.5" y="4.5" width="17" height="16" rx="2" />
+                            <path stroke-linecap="round" d="M3.5 9.5h17M8 2.5v3.5M16 2.5v3.5" />
+                        </svg>
+                        <span id="selectedDateLabel">Last 30 days</span>
+                        <svg class="w-4 h-4 text-[#16204c] ml-0.5" fill="none" stroke="currentColor" stroke-width="2"
+                            viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6" />
+                        </svg>
+                    </button>
+
+                    <div id="dateDropdownMenu"
+                        class="hidden absolute right-0 mt-2 w-44 bg-white border border-[#e3e7f5] rounded-xl shadow-lg py-1.5 z-40">
+                        <button data-range="Last 7 days"
+                            class="range-option w-full text-left px-4 py-2 text-sm text-[#0f172a] hover:bg-[#f3f4fe] transition">Last
+                            7 days</button>
+                        <button data-range="Last 30 days"
+                            class="range-option w-full text-left px-4 py-2 text-sm font-semibold text-[#6e56f8] bg-[#f3f4fe]/70 hover:bg-[#f3f4fe] transition">Last
+                            30 days</button>
+                        <button data-range="Last 90 days"
+                            class="range-option w-full text-left px-4 py-2 text-sm text-[#0f172a] hover:bg-[#f3f4fe] transition">Last
+                            90 days</button>
+                        <button data-range="This Year"
+                            class="range-option w-full text-left px-4 py-2 text-sm text-[#0f172a] hover:bg-[#f3f4fe] transition">This
+                            Year</button>
+                    </div>
+                </div>
+
+                <!-- Avatar -->
+                <button type="button" title="John Doe"
+                    class="w-10 h-10 rounded-full bg-[#6d54f7] hover:bg-[#5e44ea] text-white text-sm font-semibold flex items-center justify-center shadow-sm transition">
+                    JD
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-[1440px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-5 flex-1">
+
+        <!-- Page Title -->
+        <div>
+            <h1 class="text-[28px] sm:text-[34px] font-extrabold tracking-tight text-[#080e2c] leading-tight">
+                Brand Performance Dashboard
+            </h1>
+            <p class="text-[15px] text-[#1f294f] mt-1">
+                Track and measure the performance of your brand across all channels.
+            </p>
+        </div>
+
+        <!-- KPI Cards Row -->
+        <section class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <!-- Sign Ups -->
+            <div class="card-border bg-white rounded-2xl p-5 relative overflow-hidden min-h-[118px] flex items-center">
+                <div class="relative z-10 flex items-start gap-4 w-full">
+                    <div
+                        class="w-11 h-11 rounded-xl bg-[#ebf1ff] text-[#2563eb] flex items-center justify-center shrink-0">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                            <circle cx="12" cy="8.2" r="3.8" />
+                            <path
+                                d="M4.8 19.2c0-3.2 3.2-5.4 7.2-5.4s7.2 2.2 7.2 5.4c0 .7-.5 1.3-1.2 1.3H6c-.7 0-1.2-.6-1.2-1.3z" />
+                        </svg>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="text-sm font-medium text-[#111936]">Sign Ups</span>
+                        <div class="flex items-baseline gap-2.5 mt-1 flex-wrap">
+                            <span
+                                class="text-[28px] font-bold tracking-tight text-[#080e2c] leading-none">245,780</span>
+                            <span class="text-[13.5px] font-medium text-[#059669] inline-flex items-center gap-0.5">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2"
+                                    viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M12 19V5m0 0l-5 5m5-5l5 5" />
+                                </svg>
+                                +12.5%
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                <div class="absolute right-0 bottom-0 w-[44%] h-[78%] pointer-events-none">
+                    <canvas id="sparkSignUps"></canvas>
+                </div>
+            </div>
+
+            <!-- FTD -->
+            <div class="card-border bg-white rounded-2xl p-5 relative overflow-hidden min-h-[118px] flex items-center">
+                <div class="relative z-10 flex items-start gap-4 w-full">
+                    <div
+                        class="w-11 h-11 rounded-xl bg-[#f1edff] text-[#7c3aed] flex items-center justify-center shrink-0">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                            <rect x="4" y="10" width="4" height="10" rx="1.2" />
+                            <rect x="10" y="5" width="4" height="15" rx="1.2" />
+                            <rect x="16" y="8" width="4" height="12" rx="1.2" />
+                        </svg>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="text-sm font-medium text-[#111936]">FTD</span>
+                        <div class="flex items-baseline gap-2.5 mt-1 flex-wrap">
+                            <span
+                                class="text-[28px] font-bold tracking-tight text-[#080e2c] leading-none">120,420</span>
+                            <span class="text-[13.5px] font-medium text-[#059669] inline-flex items-center gap-0.5">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2"
+                                    viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M12 19V5m0 0l-5 5m5-5l5 5" />
+                                </svg>
+                                +10.8%
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                <div class="absolute right-0 bottom-0 w-[44%] h-[78%] pointer-events-none">
+                    <canvas id="sparkFTD"></canvas>
+                </div>
+            </div>
+
+            <!-- ROI -->
+            <div class="card-border bg-white rounded-2xl p-5 relative overflow-hidden min-h-[118px] flex items-center">
+                <div class="relative z-10 flex items-start gap-4 w-full">
+                    <div
+                        class="w-11 h-11 rounded-xl bg-[#e7faf2] text-[#0fba81] flex items-center justify-center shrink-0">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                            <path
+                                d="M18.6 5.2a1 1 0 0 0-1.08-.12L8.4 9.5H5.2A2.2 2.2 0 0 0 3 11.7v1.6a2.2 2.2 0 0 0 2.2 2.2h1.05l1.38 3.65a1 1 0 0 0 .93.65h1.6a1 1 0 0 0 .94-1.34L9.96 15.5l7.56 3.57a1 1 0 0 0 1.43-.9V6.05a1 1 0 0 0-.35-.85z" />
+                            <path d="M20.5 10.2a1 1 0 0 1 1 1v2.6a1 1 0 1 1-2 0v-2.6a1 1 0 0 1 1-1z" />
+                        </svg>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="text-sm font-medium text-[#111936]">ROI</span>
+                        <div class="flex items-baseline gap-2.5 mt-1 flex-wrap">
+                            <span class="text-[28px] font-bold tracking-tight text-[#080e2c] leading-none">3.8x</span>
+                            <span class="text-[13.5px] font-medium text-[#059669] inline-flex items-center gap-0.5">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2"
+                                    viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M12 19V5m0 0l-5 5m5-5l5 5" />
+                                </svg>
+                                +18.2%
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                <div class="absolute right-0 bottom-0 w-[44%] h-[78%] pointer-events-none">
+                    <canvas id="sparkROI"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- Charts Row -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <!-- Channels Performance Donut -->
+            <div class="lg:col-span-4 card-border bg-white rounded-2xl p-5 flex flex-col justify-between">
+                <h2 class="text-[18px] font-bold text-[#080e2c] mb-3">Channels Performance</h2>
+
+                <div class="flex flex-col sm:flex-row lg:flex-row items-center justify-between gap-5 my-auto py-2">
+                    <!-- Donut Chart -->
+                    <div class="relative w-[190px] h-[190px] shrink-0">
+                        <canvas id="channelsDonut"></canvas>
+                        <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+                            <span class="text-[23px] font-extrabold text-[#080e2c] leading-tight">245.8K</span>
+                            <span class="text-[12.5px] font-medium text-[#1e294b]">Total Leads</span>
+                        </div>
+                    </div>
+
+                    <!-- Custom Legend -->
+                    <ul class="w-full space-y-3.5 text-[13.5px]">
+                        <li class="flex items-center justify-between gap-3">
+                            <span class="flex items-center gap-2.5 text-[#0f172a] font-medium">
+                                <span class="w-2.5 h-2.5 rounded-full bg-[#2b6df6] shrink-0"></span>
+                                Email
+                            </span>
+                            <span class="font-medium text-[#1e294b] tabular-nums">40.0%</span>
+                        </li>
+                        <li class="flex items-center justify-between gap-3">
+                            <span class="flex items-center gap-2.5 text-[#0f172a] font-medium">
+                                <span class="w-2.5 h-2.5 rounded-full bg-[#7c4dff] shrink-0"></span>
+                                Paid Search
+                            </span>
+                            <span class="font-medium text-[#1e294b] tabular-nums">32.0%</span>
+                        </li>
+                        <li class="flex items-center justify-between gap-3">
+                            <span class="flex items-center gap-2.5 text-[#0f172a] font-medium">
+                                <span class="w-2.5 h-2.5 rounded-full bg-[#12bf8c] shrink-0"></span>
+                                Social Media
+                            </span>
+                            <span class="font-medium text-[#1e294b] tabular-nums">18.0%</span>
+                        </li>
+                        <li class="flex items-center justify-between gap-3">
+                            <span class="flex items-center gap-2.5 text-[#0f172a] font-medium">
+                                <span class="w-2.5 h-2.5 rounded-full bg-[#ffa043] shrink-0"></span>
+                                Display
+                            </span>
+                            <span class="font-medium text-[#1e294b] tabular-nums">10.0%</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Performance Trend Line Chart -->
+            <div class="lg:col-span-8 card-border bg-white rounded-2xl p-5 flex flex-col">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                    <h2 class="text-[18px] font-bold text-[#080e2c]">Performance Trend</h2>
+                    <div class="flex items-center gap-4 text-[13px] font-medium text-[#1e294b]">
+                        <button data-dataset="0"
+                            class="legend-toggle flex items-center gap-1.5 hover:opacity-75 transition">
+                            <span class="w-2.5 h-2.5 rounded-full bg-[#2563eb]"></span>
+                            Sign Ups
+                        </button>
+                        <button data-dataset="1"
+                            class="legend-toggle flex items-center gap-1.5 hover:opacity-75 transition">
+                            <span class="w-2.5 h-2.5 rounded-full bg-[#7c4dff]"></span>
+                            FTD
+                        </button>
+                        <button data-dataset="2"
+                            class="legend-toggle flex items-center gap-1.5 hover:opacity-75 transition">
+                            <span class="w-2.5 h-2.5 rounded-full bg-[#12b886]"></span>
+                            ROI
+                        </button>
+                    </div>
+                </div>
+                <div class="relative h-[220px] sm:h-[235px] w-full">
+                    <canvas id="trendLineChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- Campaign Source Breakdown Table -->
+        <section class="card-border bg-white rounded-2xl p-5">
+            <div class="flex items-center justify-between mb-3.5">
+                <h2 class="text-[18px] font-bold text-[#080e2c]">Campaign Source Breakdown</h2>
+                <span id="filterBadge"
+                    class="hidden text-xs font-medium text-[#6d54f7] bg-[#f3f4fe] px-2.5 py-1 rounded-full"></span>
+            </div>
+
+            <div class="overflow-x-auto rounded-lg border border-[#e3e7f5]">
+                <table class="w-full min-w-[820px] text-left border-collapse table-grid text-[14px]">
+                    <thead>
+                        <tr class="bg-[#eef0fb] text-[#080e2c] font-semibold">
+                            <th class="py-3 px-4 w-[16%]">Channel</th>
+                            <th class="py-3 px-4 w-[11%]">Total Leads</th>
+                            <th class="py-3 px-4 w-[11%]">VOLUME</th>
+                            <th class="py-3 px-4 w-[15%]">Delivered</th>
+                            <th class="py-3 px-4 w-[11.5%]">Soft Bounce</th>
+                            <th class="py-3 px-4 w-[11.5%]">Hard Bounce</th>
+                            <th class="py-3 px-4 w-[12.5%]">Opened</th>
+                            <th class="py-3 px-4 w-[11.5%]">Clicks</th>
+                        </tr>
+                    </thead>
+                    <tbody id="campaignTableBody" class="bg-white text-[#111936]">
+                        <!-- Populated dynamically -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // ---------- Data ----------
+        const campaignData = [
+            {
+                channel: 'Email',
+                icon: `<svg class="w-[18px] h-[18px] text-[#2563eb] shrink-0" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M3.5 6.5A2 2 0 0 1 5.5 4.5h13a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2v-11zm2.1.5l6.4 4.8L18.4 7H5.6zm12.9 1.65l-5.9 4.43a1 1 0 0 1-1.2 0L5.5 8.65V17.5h13V8.65z"/>
+        </svg>`,
+                leads: '98,520',
+                volume: '120,000',
+                delivered: '118,200 (98.5%)',
+                softBounce: '1,200 (1.0%)',
+                hardBounce: '600 (0.5%)',
+                opened: '72,540 (61.4%)',
+                clicks: '43,210 (36.6%)'
+            },
+            {
+                channel: 'Paid Search',
+                icon: `<svg class="w-[18px] h-[18px] text-[#2563eb] shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+          <circle cx="10.5" cy="10.5" r="6" />
+          <path stroke-linecap="round" d="M20 20l-4.8-4.8" />
+        </svg>`,
+                leads: '78,680',
+                volume: '100,000',
+                delivered: '98,700 (98.7%)',
+                softBounce: '800 (0.8%)',
+                hardBounce: '500 (0.5%)',
+                opened: '59,200 (59.8%)',
+                clicks: '34,760 (35.2%)'
+            },
+            {
+                channel: 'Social Media',
+                icon: `<svg class="w-[18px] h-[18px] text-[#2563eb] shrink-0" fill="currentColor" viewBox="0 0 24 24">
+          <circle cx="18" cy="5.5" r="2.7"/>
+          <circle cx="6" cy="12" r="2.7"/>
+          <circle cx="18" cy="18.5" r="2.7"/>
+          <path stroke="currentColor" stroke-width="2" d="M8.4 10.7l7.2-3.9M8.4 13.3l7.2 3.9"/>
+        </svg>`,
+                leads: '44,120',
+                volume: '60,000',
+                delivered: '59,100 (98.5%)',
+                softBounce: '500 (0.8%)',
+                hardBounce: '400 (0.7%)',
+                opened: '35,220 (59.7%)',
+                clicks: '21,200 (35.9%)'
+            },
+            {
+                channel: 'Display',
+                icon: `<svg class="w-[18px] h-[18px] text-[#2563eb] shrink-0" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M4 5.5A2 2 0 0 1 6 3.5h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-5v2h2.5a.75.75 0 0 1 0 1.5h-7a.75.75 0 0 1 0-1.5H11v-2H6a2 2 0 0 1-2-2v-9z"/>
+        </svg>`,
+                leads: '24,460',
+                volume: '30,000',
+                delivered: '29,700 (99.0%)',
+                softBounce: '200 (0.7%)',
+                hardBounce: '100 (0.3%)',
+                opened: '17,820 (59.9%)',
+                clicks: '10,660 (35.7%)'
+            }
+        ];
+
+        const tableBody = document.getElementById('campaignTableBody');
+        const filterBadge = document.getElementById('filterBadge');
+
+        function renderTable(query = '') {
+            const q = query.trim().toLowerCase();
+            const filtered = campaignData.filter(row =>
+                row.channel.toLowerCase().includes(q)
+            );
+
+            if (q) {
+                filterBadge.classList.remove('hidden');
+                filterBadge.textContent = `${filtered.length} result${filtered.length === 1 ? '' : 's'}`;
+            } else {
+                filterBadge.classList.add('hidden');
+            }
+
+            if (filtered.length === 0) {
+                tableBody.innerHTML = `
+          <tr>
+            <td colspan="8" class="py-6 text-center text-[#64748b] text-sm">
+              No channels matched "${query}".
+            </td>
+          </tr>
+        `;
+                return;
+            }
+
+            tableBody.innerHTML = filtered.map(row => `
+        <tr class="hover:bg-[#f7f8ff] transition">
+          <td class="py-3 px-4">
+            <div class="flex items-center gap-2.5 font-medium text-[#0f172a]">
+              ${row.icon}
+              <span>${row.channel}</span>
+            </div>
+          </td>
+          <td class="py-3 px-4 tabular-nums">${row.leads}</td>
+          <td class="py-3 px-4 tabular-nums">${row.volume}</td>
+          <td class="py-3 px-4 tabular-nums">${row.delivered}</td>
+          <td class="py-3 px-4 tabular-nums">${row.softBounce}</td>
+          <td class="py-3 px-4 tabular-nums">${row.hardBounce}</td>
+          <td class="py-3 px-4 tabular-nums">${row.opened}</td>
+          <td class="py-3 px-4 tabular-nums">${row.clicks}</td>
+        </tr>
+      `).join('');
+        }
+
+        renderTable();
+
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+            renderTable(e.target.value);
+        });
+
+        // ---------- Date Dropdown ----------
+        const dateBtn = document.getElementById('dateDropdownBtn');
+        const dateMenu = document.getElementById('dateDropdownMenu');
+        const selectedDateLabel = document.getElementById('selectedDateLabel');
+
+        dateBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            dateMenu.classList.toggle('hidden');
+        });
+
+        document.querySelectorAll('.range-option').forEach(opt => {
+            opt.addEventListener('click', () => {
+                selectedDateLabel.textContent = opt.dataset.range;
+                document.querySelectorAll('.range-option').forEach(o => {
+                    o.classList.remove('font-semibold', 'text-[#6e56f8]', 'bg-[#f3f4fe]/70');
+                });
+                opt.classList.add('font-semibold', 'text-[#6e56f8]', 'bg-[#f3f4fe]/70');
+                dateMenu.classList.add('hidden');
+            });
+        });
+
+        document.addEventListener('click', () => {
+            dateMenu.classList.add('hidden');
+        });
+
+        // ---------- Sparkline Helper ----------
+        function createSparkline(canvasId, data, color, fillTop, fillBottom) {
+            const ctx = document.getElementById(canvasId).getContext('2d');
+            const gradient = ctx.createLinearGradient(0, 0, 0, 90);
+            gradient.addColorStop(0, fillTop);
+            gradient.addColorStop(1, fillBottom);
+
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: data.map((_, i) => i),
+                    datasets: [{
+                        data,
+                        borderColor: color,
+                        borderWidth: 2.2,
+                        fill: true,
+                        backgroundColor: gradient,
+                        tension: 0,
+                        pointRadius: 0,
+                        pointHoverRadius: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    animation: false,
+                    plugins: { legend: { display: false }, tooltip: { enabled: false } },
+                    scales: {
+                        x: { display: false },
+                        y: { display: false, min: 0, max: 110 }
+                    },
+                    layout: { padding: { top: 8, bottom: 0, left: 4, right: 0 } }
+                }
+            });
+        }
+
+        createSparkline(
+            'sparkSignUps',
+            [5, 8, 28, 26, 52, 43, 88],
+            '#2563eb',
+            'rgba(37, 99, 235, 0.16)',
+            'rgba(37, 99, 235, 0.01)'
+        );
+
+        createSparkline(
+            'sparkFTD',
+            [4, 24, 24, 52, 36, 72, 62, 88],
+            '#7c3aed',
+            'rgba(124, 58, 237, 0.16)',
+            'rgba(124, 58, 237, 0.01)'
+        );
+
+        createSparkline(
+            'sparkROI',
+            [3, 18, 16, 38, 37, 56, 40, 74, 58, 92],
+            '#05b37c',
+            'rgba(16, 185, 129, 0.16)',
+            'rgba(16, 185, 129, 0.01)'
+        );
+
+        // ---------- Channels Performance Donut Chart ----------
+        const donutCtx = document.getElementById('channelsDonut').getContext('2d');
+        new Chart(donutCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Email', 'Paid Search', 'Social Media', 'Display'],
+                datasets: [{
+                    data: [40, 32, 18, 10],
+                    backgroundColor: ['#2b6df6', '#7c4dff', '#12bf8c', '#ffa043'],
+                    borderWidth: 0,
+                    hoverOffset: 5
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                cutout: '57%',
+                rotation: 0,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        backgroundColor: '#0f172a',
+                        titleFont: { family: 'Inter', size: 12 },
+                        bodyFont: { family: 'Inter', size: 12 },
+                        padding: 10,
+                        cornerRadius: 8,
+                        callbacks: {
+                            label: (ctx) => ` ${ctx.label}: ${ctx.parsed.toFixed(1)}%`
+                        }
+                    }
+                }
+            }
+        });
+
+        // ---------- Performance Trend Line Chart ----------
+        const labels = [
+            'Apr 1', '', '', '',
+            'Apr 7', '', '', '',
+            'Apr 14', '', '', '',
+            'Apr 21', '', '', '',
+            'Apr 30'
+        ];
+
+        const fullDateLabels = [
+            'Apr 1', 'Apr 3', 'Apr 4', 'Apr 6',
+            'Apr 7', 'Apr 9', 'Apr 11', 'Apr 12',
+            'Apr 14', 'Apr 16', 'Apr 18', 'Apr 19',
+            'Apr 21', 'Apr 23', 'Apr 25', 'Apr 28',
+            'Apr 30'
+        ];
+
+        const trendCtx = document.getElementById('trendLineChart').getContext('2d');
+        const trendChart = new Chart(trendCtx, {
+            type: 'line',
+            data: {
+                labels,
+                datasets: [
+                    {
+                        label: 'Sign Ups',
+                        data: [68, 79, 86, 94, 100, 95, 107, 110, 118, 120, 127, 132, 130, 133, 137, 142, 146],
+                        borderColor: '#2563eb',
+                        backgroundColor: '#2563eb',
+                        borderWidth: 2.3,
+                        tension: 0.04,
+                        pointRadius: 0,
+                        pointHoverRadius: 4.5,
+                        pointHoverBorderWidth: 2,
+                        pointHoverBackgroundColor: '#ffffff'
+                    },
+                    {
+                        label: 'FTD',
+                        data: [44, 51, 58, 59, 62, 60, 68, 72, 77, 78, 85, 93, 92, 93, 104, 107, 113],
+                        borderColor: '#7c4dff',
+                        backgroundColor: '#7c4dff',
+                        borderWidth: 2.3,
+                        tension: 0.04,
+                        pointRadius: 0,
+                        pointHoverRadius: 4.5,
+                        pointHoverBorderWidth: 2,
+                        pointHoverBackgroundColor: '#ffffff'
+                    },
+                    {
+                        label: 'ROI',
+                        data: [22, 29, 31, 38, 38, 37, 42, 45, 50, 52, 53, 62, 59, 61, 72, 75, 81],
+                        borderColor: '#12b886',
+                        backgroundColor: '#12b886',
+                        borderWidth: 2.3,
+                        tension: 0.04,
+                        pointRadius: 0,
+                        pointHoverRadius: 4.5,
+                        pointHoverBorderWidth: 2,
+                        pointHoverBackgroundColor: '#ffffff'
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                interaction: {
+                    mode: 'index',
+                    intersect: false
+                },
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        backgroundColor: '#0f172a',
+                        titleFont: { family: 'Inter', size: 12, weight: '600' },
+                        bodyFont: { family: 'Inter', size: 12 },
+                        padding: 10,
+                        cornerRadius: 8,
+                        callbacks: {
+                            title: (items) => fullDateLabels[items[0].dataIndex],
+                            label: (ctx) => ` ${ctx.dataset.label}: ${ctx.parsed.y}k`
+                        }
+                    }
+                },
+                scales: {
+                    x: {
+                        grid: {
+                            color: (context) => {
+                                // Only show vertical grid lines on labeled dates
+                                return labels[context.index] ? '#e8ecf6' : 'transparent';
+                            },
+                            drawTicks: false
+                        },
+                        border: {
+                            color: '#dfe4f2'
+                        },
+                        ticks: {
+                            autoSkip: false,
+                            maxRotation: 0,
+                            color: '#1e294b',
+                            font: { family: 'Inter', size: 12, weight: '500' },
+                            padding: 8
+                        }
+                    },
+                    y: {
+                        min: 0,
+                        max: 155,
+                        border: { display: false },
+                        grid: {
+                            color: '#e8ecf6',
+                            drawTicks: false
+                        },
+                        ticks: {
+                            stepSize: 50,
+                            color: '#1e294b',
+                            font: { family: 'Inter', size: 12.5, weight: '500' },
+                            padding: 10,
+                            callback: (value) => {
+                                if (value > 150) return '';
+                                return value === 0 ? '0' : `${value}k`;
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+        // Toggle series visibility from custom legend
+        document.querySelectorAll('.legend-toggle').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const idx = Number(btn.dataset.dataset);
+                const meta = trendChart.getDatasetMeta(idx);
+                meta.hidden = meta.hidden === null ? !trendChart.data.datasets[idx].hidden : null;
+                btn.classList.toggle('opacity-40');
+                btn.classList.toggle('line-through');
+                trendChart.update();
+            });
+        });
+    </script>
+</body>
+
+</html>
