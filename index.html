@@ -1,1714 +1,412 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Brand Performance Dashboard v2 — Executive Overview</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
-        rel="stylesheet" />
-    <style>
-        :root {
-            --navy: #0c2340;
-            --navy-hover: #133159;
-            --canvas: #f4f6fb;
-            --border-soft: #e4e9f2;
-        }
-
-        body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            background-color: var(--canvas);
-            color: #0f172a;
-        }
-
-        .card {
-            background: #ffffff;
-            border: 1px solid var(--border-soft);
-            border-radius: 14px;
-            box-shadow: 0 1px 2px rgba(12, 35, 64, 0.03);
-        }
-
-        .sidebar-link {
-            transition: all 0.15s ease;
-        }
-
-        .sidebar-link.active {
-            background-color: var(--navy);
-            color: #ffffff;
-            box-shadow: 0 2px 6px rgba(12, 35, 64, 0.18);
-        }
-
-        .sidebar-link:not(.active):hover {
-            background-color: #f1f5fb;
-            color: #0c2340;
-        }
-
-        .table-exec th {
-            font-size: 11px;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.03em;
-            color: #475569;
-            background-color: #f8fafd;
-            border-bottom: 1px solid var(--border-soft);
-            white-space: nowrap;
-        }
-
-        .table-exec th.sortable {
-            cursor: pointer;
-            user-select: none;
-        }
-
-        .table-exec th.sortable:hover {
-            color: #0c2340;
-            background-color: #eff4fb;
-        }
-
-        .table-exec td {
-            border-bottom: 1px solid #f0f3f8;
-            white-space: nowrap;
-        }
-
-        .table-exec tbody tr:last-child td {
-            border-bottom: none;
-        }
-
-        .table-exec tfoot td {
-            background-color: #f8fafd;
-            border-top: 1.5px solid #dbe2ee;
-            font-weight: 700;
-            color: #0c2340;
-            white-space: nowrap;
-        }
-
-        .funnel-step {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto;
-            transition: transform 0.15s ease;
-        }
-
-        .funnel-step:hover {
-            transform: scale(1.03);
-        }
-
-        .cohort-cell {
-            border-radius: 6px;
-            padding: 3px 6px;
-            display: inline-block;
-            min-width: 48px;
-            text-align: center;
-            font-weight: 600;
-        }
-
-        .custom-scrollbar::-webkit-scrollbar {
-            height: 6px;
-            width: 6px;
-        }
-
-        .custom-scrollbar::-webkit-scrollbar-track {
-            background: transparent;
-        }
-
-        .custom-scrollbar::-webkit-scrollbar-thumb {
-            background: #cbd5e1;
-            border-radius: 9999px;
-        }
-
-        @media (max-width: 1023px) {
-            #sidebar {
-                transform: translateX(-100%);
-            }
-
-            #sidebar.open {
-                transform: translateX(0);
-            }
-        }
-    </style>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Brand Pulse — Management Reporting System (v3)</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+:root{--n:#0c2340;--bg:#f4f6fb;--bd:#e4e9f2}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:#0f172a}
+.card{background:#fff;border:1px solid var(--bd);border-radius:14px;box-shadow:0 1px 2px rgba(12,35,64,.03)}
+.navbtn{transition:.15s}.navbtn.active{background:var(--n);color:#fff;box-shadow:0 2px 6px rgba(12,35,64,.18)}
+.navbtn.active .nsub{color:#cbd5e1}.navbtn:not(.active):hover{background:#f1f5fb;color:var(--n)}
+.tx th{font-size:10.5px;font-weight:600;text-transform:uppercase;letter-spacing:.03em;color:#475569;background:#f8fafd;border-bottom:1px solid var(--bd);white-space:nowrap}
+.tx th.sort{cursor:pointer;user-select:none}.tx th.sort:hover{color:var(--n);background:#eff4fb}
+.tx td{border-bottom:1px solid #f0f3f8;white-space:nowrap}
+.tx tbody tr:last-child td{border-bottom:none}
+.tx tfoot td{background:#f8fafd;border-top:1.5px solid #dbe2ee;font-weight:700;color:var(--n);white-space:nowrap}
+.fs{display:flex;align-items:center;justify-content:center;margin:0 auto;transition:transform .15s}.fs:hover{transform:scale(1.03)}
+.cc{border-radius:6px;padding:3px 6px;display:inline-block;min-width:46px;text-align:center;font-weight:600}
+.scb::-webkit-scrollbar{height:6px;width:6px}.scb::-webkit-scrollbar-thumb{background:#cbd5e1;border-radius:9px}
+@media(max-width:1023px){#sidebar{transform:translateX(-100%)}#sidebar.open{transform:translateX(0)}}
+</style>
 </head>
-
 <body class="antialiased min-h-screen flex">
-
-    <!-- Mobile Sidebar Overlay -->
-    <div id="sidebarOverlay"
-        class="hidden fixed inset-0 bg-[#0c2340]/40 backdrop-blur-[1px] z-40 lg:hidden"></div>
-
-    <!-- Left Sidebar -->
-    <aside id="sidebar"
-        class="fixed lg:sticky top-0 left-0 h-screen w-[224px] shrink-0 bg-white border-r border-[#e4e9f2] flex flex-col z-50 transition-transform duration-200 ease-out">
-        <!-- Brand Logo -->
-        <div class="px-5 pt-5 pb-4 flex items-center justify-between border-b border-[#f0f3f8]">
-            <div class="flex flex-col items-start">
-                <div class="flex items-center gap-2">
-                    <div
-                        class="w-8 h-8 rounded-lg bg-[#0c2340] text-amber-400 flex items-center justify-center shadow-sm">
-                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                            <path
-                                d="M3 17L2 7l5.5 4L12 4l4.5 7L22 7l-1 10H3zm1 2h16v2H4v-2z" />
-                        </svg>
-                    </div>
-                    <div class="leading-none">
-                        <span
-                            class="block text-[13.5px] font-extrabold tracking-wider text-[#0c2340]">BRAND PULSE</span>
-                        <span class="block text-[10px] font-semibold tracking-widest text-[#64748b] uppercase mt-0.5">Analytics v2</span>
-                    </div>
-                </div>
-            </div>
-            <button id="closeSidebarBtn" class="lg:hidden p-1 text-[#64748b] hover:text-[#0c2340]">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" d="M6 18L18 6M6 6l12 12" />
-                </svg>
-            </button>
-        </div>
-
-        <!-- Navigation Links -->
-        <nav class="flex-1 px-3 py-4 space-y-1 overflow-y-auto custom-scrollbar">
-            <button data-section="overviewSection"
-                class="sidebar-link active w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-[13.5px] font-semibold">
-                <svg class="w-[18px] h-[18px] shrink-0" fill="currentColor" viewBox="0 0 24 24">
-                    <path d="M12 3L3 10.5h2.5V20h5v-5.5h3V20h5v-9.5H21L12 3z" />
-                </svg>
-                <span>Overview</span>
-            </button>
-
-            <button data-section="acquisitionSection"
-                class="sidebar-link w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-[13.5px] font-medium text-[#334155]">
-                <svg class="w-[18px] h-[18px] shrink-0" fill="none" stroke="currentColor" stroke-width="1.9"
-                    viewBox="0 0 24 24">
-                    <circle cx="18" cy="5.5" r="2.5" />
-                    <circle cx="6" cy="12" r="2.5" />
-                    <circle cx="18" cy="18.5" r="2.5" />
-                    <path stroke-linecap="round" d="M8.3 10.8l7.4-4M8.3 13.2l7.4 4" />
-                </svg>
-                <span>Acquisition</span>
-            </button>
-
-            <button data-section="funnelRevenueSection"
-                class="sidebar-link w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-[13.5px] font-medium text-[#334155]">
-                <svg class="w-[18px] h-[18px] shrink-0" fill="none" stroke="currentColor" stroke-width="1.9"
-                    viewBox="0 0 24 24">
-                    <circle cx="12" cy="8" r="3.5" />
-                    <path stroke-linecap="round" d="M5 19.5c0-3.2 3.1-5.5 7-5.5s7 2.3 7 5.5" />
-                </svg>
-                <span>Players</span>
-            </button>
-
-            <button data-section="funnelRevenueSection"
-                class="sidebar-link w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-[13.5px] font-medium text-[#334155]">
-                <svg class="w-[18px] h-[18px] shrink-0" fill="none" stroke="currentColor" stroke-width="1.9"
-                    viewBox="0 0 24 24">
-                    <circle cx="12" cy="12" r="9" />
-                    <path stroke-linecap="round" d="M12 7v10m2.5-7.5c0-1.1-1.1-1.8-2.5-1.8s-2.5.7-2.5 1.8 1.1 1.6 2.5 1.9 2.5.8 2.5 1.9-1.1 1.8-2.5 1.8-2.5-.7-2.5-1.8" />
-                </svg>
-                <span>Revenue</span>
-            </button>
-
-            <button data-section="insightsSection"
-                class="sidebar-link w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-[13.5px] font-medium text-[#334155]">
-                <svg class="w-[18px] h-[18px] shrink-0" fill="none" stroke="currentColor" stroke-width="1.9"
-                    viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 19h16M5 16l4-5 4 3 6-8" />
-                </svg>
-                <span>Retention</span>
-            </button>
-
-            <button data-section="acquisitionSection"
-                class="sidebar-link w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-[13.5px] font-medium text-[#334155]">
-                <svg class="w-[18px] h-[18px] shrink-0" fill="none" stroke="currentColor" stroke-width="1.9"
-                    viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round"
-                        d="M18 5.5L8.5 9.8H5a2 2 0 0 0-2 2v.4a2 2 0 0 0 2 2h1.2l1.2 4.3a1 1 0 0 0 1 .7h1.4a1 1 0 0 0 .9-1.3l-.9-3.7L18 18.5V5.5z" />
-                </svg>
-                <span>Marketing</span>
-            </button>
-
-            <button data-section="trendsSection"
-                class="sidebar-link w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-[13.5px] font-medium text-[#334155]">
-                <svg class="w-[18px] h-[18px] shrink-0" fill="none" stroke="currentColor" stroke-width="1.9"
-                    viewBox="0 0 24 24">
-                    <rect x="4" y="3.5" width="16" height="17" rx="2" />
-                    <path stroke-linecap="round" d="M8 8.5h8M8 12.5h8M8 16.5h5" />
-                </svg>
-                <span>Reports</span>
-            </button>
-        </nav>
-
-        <!-- Bottom Status Box -->
-        <div class="p-3.5 border-t border-[#f0f3f8]">
-            <div class="rounded-xl bg-[#f8fafd] border border-[#e4e9f2] p-3">
-                <div class="flex items-center justify-between mb-1">
-                    <span class="text-[11px] font-semibold uppercase tracking-wide text-[#475569]">Active Channels</span>
-                    <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-                </div>
-                <p class="text-[12px] font-semibold text-[#0c2340]">5 Sources Synced</p>
-                <p class="text-[11px] text-[#64748b] mt-0.5 leading-snug">Email · Search · Affiliate · Social · Display</p>
-            </div>
-        </div>
-    </aside>
-
-    <!-- Main Application Area -->
-    <div class="flex-1 min-w-0 flex flex-col">
-
-        <!-- Sticky Header -->
-        <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-[#e4e9f2]">
-            <div class="max-w-[1520px] mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
-                <!-- Left: Mobile toggle + Title -->
-                <div class="flex items-center gap-3 min-w-0">
-                    <button id="openSidebarBtn"
-                        class="lg:hidden p-2 rounded-lg border border-[#e4e9f2] text-[#0c2340] hover:bg-[#f1f5fb]">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16" />
-                        </svg>
-                    </button>
-                    <div class="min-w-0">
-                        <h1 class="text-[20px] sm:text-[23px] font-extrabold tracking-tight text-[#0c2340] leading-tight truncate">
-                            Brand Performance Dashboard
-                        </h1>
-                        <p class="text-[12.5px] text-[#64748b] leading-tight mt-0.5 truncate">
-                            Executive Overview · Business KPI Summary across all channels
-                        </p>
-                    </div>
-                </div>
-
-                <!-- Right: Search + Date Picker + Account -->
-                <div class="flex items-center gap-2.5 flex-wrap sm:flex-nowrap w-full sm:w-auto justify-end">
-                    <!-- Search Input -->
-                    <div class="relative flex-1 sm:flex-none sm:w-[220px] lg:w-[250px]">
-                        <svg class="w-3.5 h-3.5 text-[#64748b] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
-                            fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <circle cx="11" cy="11" r="7.5" />
-                            <path stroke-linecap="round" d="M20 20l-4-4" />
-                        </svg>
-                        <input id="searchInput" type="text" placeholder="Search channels (e.g. Affiliate)..."
-                            class="w-full h-9 pl-9 pr-7 rounded-lg bg-[#f4f6fb] border border-[#e2e8f0] text-[12.5px] text-[#0f172a] placeholder-[#64748b] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#2563eb]/20 focus:border-[#2563eb] transition" />
-                        <button id="clearSearchBtn" type="button" title="Clear search"
-                            class="hidden absolute right-2 top-1/2 -translate-y-1/2 text-[#64748b] hover:text-[#0c2340]">
-                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2"
-                                viewBox="0 0 24 24">
-                                <path stroke-linecap="round" d="M6 18L18 6M6 6l12 12" />
-                            </svg>
-                        </button>
-                    </div>
-
-                    <!-- Date Range Dropdown -->
-                    <div class="relative">
-                        <button id="dateDropdownBtn" type="button"
-                            class="flex items-center gap-2 bg-white border border-[#dce3ef] hover:border-[#b8c4d9] text-[#0c2340] text-[12.5px] font-semibold h-9 px-3 rounded-lg shadow-sm transition whitespace-nowrap">
-                            <span id="selectedDateLabel" class="text-[#2563eb]">Nov 30 – Dec 29, 2026</span>
-                            <svg class="w-4 h-4 text-[#64748b]" fill="none" stroke="currentColor" stroke-width="1.8"
-                                viewBox="0 0 24 24">
-                                <rect x="3.5" y="4.5" width="17" height="16" rx="2" />
-                                <path stroke-linecap="round" d="M3.5 9.5h17M8 2.5v3.5M16 2.5v3.5" />
-                            </svg>
-                        </button>
-                        <div id="dateDropdownMenu"
-                            class="hidden absolute right-0 mt-2 w-56 bg-white border border-[#e4e9f2] rounded-xl shadow-lg py-1.5 z-50">
-                            <button data-range="7d"
-                                class="range-option w-full text-left px-3.5 py-2 text-[12.5px] hover:bg-[#f4f6fb] flex items-center justify-between transition">
-                                <span class="font-medium text-[#0f172a]">Last 7 days</span>
-                                <span class="text-[11px] text-[#64748b]">Dec 23 – 29</span>
-                            </button>
-                            <button data-range="30d"
-                                class="range-option w-full text-left px-3.5 py-2 text-[12.5px] bg-[#eff6ff] hover:bg-[#e5efff] flex items-center justify-between transition">
-                                <span class="font-semibold text-[#2563eb]">Last 30 days</span>
-                                <span class="text-[11px] text-[#2563eb]/80">Nov 30 – Dec 29</span>
-                            </button>
-                            <button data-range="90d"
-                                class="range-option w-full text-left px-3.5 py-2 text-[12.5px] hover:bg-[#f4f6fb] flex items-center justify-between transition">
-                                <span class="font-medium text-[#0f172a]">Last 90 days</span>
-                                <span class="text-[11px] text-[#64748b]">Oct 1 – Dec 29</span>
-                            </button>
-                            <button data-range="ytd"
-                                class="range-option w-full text-left px-3.5 py-2 text-[12.5px] hover:bg-[#f4f6fb] flex items-center justify-between transition">
-                                <span class="font-medium text-[#0f172a]">This Year</span>
-                                <span class="text-[11px] text-[#64748b]">Jan 1 – Dec 29</span>
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- Account Dropdown -->
-                    <div class="relative hidden sm:block">
-                        <button type="button"
-                            class="flex items-center gap-2 bg-white border border-[#dce3ef] text-[#0c2340] text-[12.5px] font-semibold h-9 px-3 rounded-lg shadow-sm whitespace-nowrap">
-                            <span
-                                class="w-5 h-5 rounded-full bg-[#0c2340] text-white text-[10px] font-bold flex items-center justify-center">JD</span>
-                            <span>Internal Account</span>
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </header>
-
-        <!-- Main Scrollable Content -->
-        <main class="max-w-[1520px] w-full mx-auto px-4 sm:px-6 py-4 space-y-4 flex-1">
-
-            <!-- Period Comparison Bar -->
-            <div id="overviewSection" class="flex items-center justify-between flex-wrap gap-2 scroll-mt-24">
-                <div class="flex items-center gap-2">
-                    <span id="activeFilterChip"
-                        class="hidden inline-flex items-center gap-1.5 text-[11.5px] font-semibold text-amber-800 bg-amber-50 border border-amber-200 px-2.5 py-0.5 rounded-full"></span>
-                </div>
-                <div class="flex items-center gap-1.5 text-[12px] text-[#64748b] font-medium ml-auto">
-                    <span id="comparisonLabel">vs Previous 30 Days</span>
-                    <span title="Percentage deltas compare current period against the immediately preceding equivalent period."
-                        class="inline-flex items-center justify-center w-4 h-4 rounded-full border border-[#cbd5e1] text-[10px] cursor-help">i</span>
-                </div>
-            </div>
-
-            <!-- 1. Executive 7-KPI Strip with Sparklines -->
-            <section id="kpiStrip" class="grid grid-cols-2 sm:grid-cols-4 xl:grid-cols-7 gap-3">
-                <!-- Populated dynamically -->
-            </section>
-
-            <!-- 2. Conversion Funnel + Revenue Overview -->
-            <section id="funnelRevenueSection" class="grid grid-cols-1 xl:grid-cols-12 gap-4 scroll-mt-24">
-                <!-- Conversion Funnel -->
-                <div class="xl:col-span-5 card p-5 flex flex-col justify-between">
-                    <div class="grid grid-cols-12 items-center mb-3 text-[11px] font-bold uppercase tracking-wider text-[#64748b]">
-                        <span class="col-span-7 text-[13px] text-[#0c2340] tracking-tight">Conversion Funnel</span>
-                        <span class="col-span-2 text-right">Count</span>
-                        <span class="col-span-3 text-right">Conv. Rate</span>
-                    </div>
-
-                    <div id="funnelContainer" class="space-y-1 my-auto">
-                        <!-- Populated dynamically -->
-                    </div>
-
-                    <p class="text-[11px] text-[#64748b] mt-4 pt-3 border-t border-[#f0f3f8]">
-                        <span class="text-[#2563eb] font-bold">*</span> Conversion rate = % of users who move to the next funnel stage
-                    </p>
-                </div>
-
-                <!-- Revenue Overview (3x3 grid) -->
-                <div class="xl:col-span-7 card p-5 flex flex-col">
-                    <div class="flex items-center justify-between mb-4">
-                        <h2 class="text-[13px] font-bold uppercase tracking-tight text-[#0c2340]">Revenue Overview</h2>
-                        <span class="text-[11px] font-medium text-[#64748b]">Gross &amp; Net Performance</span>
-                    </div>
-
-                    <div id="revenueOverviewGrid"
-                        class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-5 gap-y-5 my-auto">
-                        <!-- Populated dynamically -->
-                    </div>
-                </div>
-            </section>
-
-            <!-- 3. Acquisition Performance by Source (Table) + Channels Donut Chart -->
-            <section id="acquisitionSection" class="grid grid-cols-1 xl:grid-cols-12 gap-4 scroll-mt-24">
-                <!-- Table -->
-                <div class="xl:col-span-8 card p-5 flex flex-col min-w-0">
-                    <div class="flex flex-wrap items-center justify-between gap-3 mb-3.5">
-                        <div>
-                            <h2 class="text-[13px] font-bold uppercase tracking-tight text-[#0c2340]">
-                                Acquisition Performance by Source
-                            </h2>
-                            <p class="text-[11.5px] text-[#64748b] mt-0.5">
-                                Includes Email, Paid Search, <span class="font-semibold text-amber-700">Affiliate</span>, Social Media &amp; Display
-                            </p>
-                        </div>
-
-                        <!-- Table View Toggle -->
-                        <div class="inline-flex bg-[#f1f5fb] p-1 rounded-lg border border-[#e4e9f2]">
-                            <button id="tabOverviewROI" data-tab="roi"
-                                class="table-tab px-3 py-1.5 rounded-md text-[11.5px] font-semibold bg-[#0c2340] text-white shadow-sm transition">
-                                Performance &amp; ROI
-                            </button>
-                            <button id="tabDelivery" data-tab="delivery"
-                                class="table-tab px-3 py-1.5 rounded-md text-[11.5px] font-semibold text-[#475569] hover:text-[#0c2340] transition">
-                                Delivery &amp; Funnel
-                            </button>
-                        </div>
-                    </div>
-
-                    <div class="overflow-x-auto custom-scrollbar rounded-lg border border-[#e4e9f2]">
-                        <table class="w-full text-left border-collapse table-exec text-[12.5px]">
-                            <thead id="sourceTableHead"></thead>
-                            <tbody id="sourceTableBody" class="bg-white text-[#1e293b]"></tbody>
-                            <tfoot id="sourceTableFoot"></tfoot>
-                        </table>
-                    </div>
-                </div>
-
-                <!-- Donut Chart -->
-                <div class="xl:col-span-4 card p-5 flex flex-col justify-between min-w-0">
-                    <div class="flex items-center justify-between gap-2 mb-3">
-                        <h2 id="donutTitle" class="text-[13px] font-bold uppercase tracking-tight text-[#0c2340]">
-                            Purchase Revenue by Source
-                        </h2>
-                        <div class="inline-flex bg-[#f1f5fb] p-0.5 rounded-md border border-[#e4e9f2] shrink-0">
-                            <button data-donut="revenue"
-                                class="donut-toggle px-2 py-1 rounded text-[11px] font-semibold bg-[#0c2340] text-white transition">
-                                Rev
-                            </button>
-                            <button data-donut="leads"
-                                class="donut-toggle px-2 py-1 rounded text-[11px] font-semibold text-[#475569] hover:text-[#0c2340] transition">
-                                Leads
-                            </button>
-                        </div>
-                    </div>
-
-                    <div class="flex flex-col sm:flex-row items-center justify-between gap-4 my-auto py-2">
-                        <div class="relative w-[176px] h-[176px] shrink-0">
-                            <canvas id="channelsDonut"></canvas>
-                            <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-                                <span id="donutCenterValue" class="text-[20px] font-extrabold text-[#0c2340] leading-tight tabular-nums">$6.14M</span>
-                                <span id="donutCenterLabel" class="text-[11px] font-medium text-[#64748b]">Total</span>
-                            </div>
-                        </div>
-
-                        <ul id="donutLegend" class="w-full space-y-2.5 text-[12px]">
-                            <!-- Populated dynamically -->
-                        </ul>
-                    </div>
-                </div>
-            </section>
-
-            <!-- 4. Three-Column Insights Row -->
-            <section id="insightsSection" class="grid grid-cols-1 lg:grid-cols-3 gap-4 scroll-mt-24">
-                <!-- Performance per Game -->
-                <div class="card p-5 flex flex-col min-w-0">
-                    <div class="flex items-center justify-between mb-3">
-                        <h2 class="text-[12.5px] font-bold uppercase tracking-tight text-[#0c2340]">
-                            Performance per Game
-                        </h2>
-                        <span class="text-[10.5px] text-[#64748b] font-medium">Top Used &amp; ROI</span>
-                    </div>
-                    <div class="overflow-x-auto custom-scrollbar flex-1">
-                        <table class="w-full text-left border-collapse table-exec text-[12px]">
-                            <thead>
-                                <tr>
-                                    <th class="py-2 pr-2 bg-transparent">Game</th>
-                                    <th class="py-2 px-2 bg-transparent text-right">Sessions</th>
-                                    <th class="py-2 px-2 bg-transparent text-right">Players</th>
-                                    <th class="py-2 px-2 bg-transparent text-right">Revenue</th>
-                                    <th class="py-2 pl-2 bg-transparent text-right">ROI</th>
-                                </tr>
-                            </thead>
-                            <tbody id="gamesTableBody"></tbody>
-                        </table>
-                    </div>
-                    <div class="pt-3 mt-2 border-t border-[#f0f3f8] text-[11.5px] font-semibold text-[#2563eb]">
-                        Top 5 by Purchase Revenue
-                    </div>
-                </div>
-
-                <!-- Sources Aging (ROI by Cohort) -->
-                <div class="card p-5 flex flex-col min-w-0">
-                    <div class="flex items-center justify-between mb-3">
-                        <h2 class="text-[12.5px] font-bold uppercase tracking-tight text-[#0c2340]">
-                            Sources Aging (ROI by Cohort)
-                        </h2>
-                    </div>
-                    <div class="overflow-x-auto custom-scrollbar flex-1">
-                        <table class="w-full text-left border-collapse table-exec text-[12px]">
-                            <thead>
-                                <tr>
-                                    <th class="py-2 pr-2 bg-transparent">Source</th>
-                                    <th class="py-2 px-1.5 bg-transparent text-center">M1</th>
-                                    <th class="py-2 px-1.5 bg-transparent text-center">M2</th>
-                                    <th class="py-2 px-1.5 bg-transparent text-center">M3</th>
-                                    <th class="py-2 px-1.5 bg-transparent text-center">90+ d</th>
-                                    <th class="py-2 pl-1.5 bg-transparent text-center">LTV</th>
-                                </tr>
-                            </thead>
-                            <tbody id="cohortTableBody"></tbody>
-                        </table>
-                    </div>
-                    <div class="pt-3 mt-2 border-t border-[#f0f3f8] flex items-center justify-between text-[11px] text-[#64748b]">
-                        <span>ROI = Revenue / Marketing Cost</span>
-                        <span class="font-semibold text-amber-700">Affiliate leads LTV</span>
-                    </div>
-                </div>
-
-                <!-- Performance by State -->
-                <div class="card p-5 flex flex-col min-w-0">
-                    <div class="flex items-center justify-between mb-3">
-                        <h2 class="text-[12.5px] font-bold uppercase tracking-tight text-[#0c2340]">
-                            Performance by State
-                        </h2>
-                        <span class="text-[10.5px] text-[#64748b] font-medium">Top Markets</span>
-                    </div>
-                    <div class="overflow-x-auto custom-scrollbar flex-1">
-                        <table class="w-full text-left border-collapse table-exec text-[12px]">
-                            <thead>
-                                <tr>
-                                    <th class="py-2 pr-2 bg-transparent">State</th>
-                                    <th class="py-2 px-2 bg-transparent text-right">Sign Ups</th>
-                                    <th class="py-2 px-2 bg-transparent text-right">FTD %</th>
-                                    <th class="py-2 px-2 bg-transparent text-right">Revenue</th>
-                                    <th class="py-2 pl-2 bg-transparent text-right">ROI</th>
-                                </tr>
-                            </thead>
-                            <tbody id="statesTableBody"></tbody>
-                        </table>
-                    </div>
-                    <div class="pt-3 mt-2 border-t border-[#f0f3f8] text-[11.5px] font-semibold text-[#2563eb]">
-                        US Regional Distribution
-                    </div>
-                </div>
-            </section>
-
-            <!-- 5. Performance Trends (8 Small Multiples) -->
-            <section id="trendsSection" class="space-y-3 pt-1 scroll-mt-24">
-                <div class="flex flex-wrap items-center justify-between gap-3">
-                    <h2 class="text-[13px] font-bold uppercase tracking-tight text-[#0c2340]">Performance Trends</h2>
-                    <div class="inline-flex bg-white p-1 rounded-lg border border-[#dce3ef] shadow-sm">
-                        <button data-trend="daily"
-                            class="trend-toggle px-3 py-1 rounded-md text-[11.5px] font-semibold bg-[#0c2340] text-white transition">
-                            Daily
-                        </button>
-                        <button data-trend="ma7"
-                            class="trend-toggle px-3 py-1 rounded-md text-[11.5px] font-semibold text-[#475569] hover:text-[#0c2340] transition">
-                            7-Day MA
-                        </button>
-                        <button data-trend="mtd"
-                            class="trend-toggle px-3 py-1 rounded-md text-[11.5px] font-semibold text-[#475569] hover:text-[#0c2340] transition">
-                            MTD
-                        </button>
-                    </div>
-                </div>
-
-                <div id="trendsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-                    <!-- Populated dynamically -->
-                </div>
-            </section>
-
-            <!-- Footer -->
-            <footer class="pt-2 pb-4 text-center text-[11.5px] text-[#64748b] italic">
-                All metrics are based on selected date range and account filter.
-            </footer>
-        </main>
+<div id="overlay" class="hidden fixed inset-0 bg-[#0c2340]/40 z-40 lg:hidden"></div>
+<aside id="sidebar" class="fixed lg:sticky top-0 left-0 h-screen w-[244px] shrink-0 bg-white border-r border-[#e4e9f2] flex flex-col z-50 transition-transform">
+  <div class="px-4 py-3.5 flex items-center justify-between border-b border-[#f0f3f8]">
+    <div class="flex items-center gap-2.5">
+      <div class="w-8 h-8 rounded-lg bg-[#0c2340] text-amber-400 flex items-center justify-center"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M3 17L2 7l5.5 4L12 4l4.5 7L22 7l-1 10H3zm1 2h16v2H4z"/></svg></div>
+      <div class="leading-none"><span class="block text-[13px] font-extrabold tracking-wider text-[#0c2340]">BRAND PULSE</span><span class="block text-[9px] font-semibold tracking-widest text-[#64748b] uppercase mt-0.5">Management Suite</span></div>
     </div>
-
-    <script>
-        // ============================================================
-        // 1. MASTER DATA (Reconciles 100% for Last 30 Days Baseline)
-        // ============================================================
-        const periodConfigs = {
-            '7d': {
-                label: 'Dec 23 – Dec 29, 2026',
-                comparison: 'vs Previous 7 Days',
-                scale: 0.24,
-                dates: ['Dec 23', 'Dec 24', 'Dec 25', 'Dec 26', 'Dec 27', 'Dec 28', 'Dec 29'],
-                tickIndices: [0, 2, 4, 6],
-                deltaShift: 1.4
-            },
-            '30d': {
-                label: 'Nov 30 – Dec 29, 2026',
-                comparison: 'vs Previous 30 Days',
-                scale: 1.0,
-                dates: [
-                    'Nov 30', 'Dec 2', 'Dec 4', 'Dec 6', 'Dec 8', 'Dec 10', 'Dec 12',
-                    'Dec 14', 'Dec 16', 'Dec 18', 'Dec 20', 'Dec 22', 'Dec 24', 'Dec 26', 'Dec 29'
-                ],
-                tickIndices: [0, 4, 9, 14],
-                deltaShift: 0
-            },
-            '90d': {
-                label: 'Oct 1 – Dec 29, 2026',
-                comparison: 'vs Previous 90 Days',
-                scale: 2.88,
-                dates: [
-                    'Oct 1', 'Oct 8', 'Oct 15', 'Oct 22', 'Oct 29', 'Nov 5', 'Nov 12',
-                    'Nov 19', 'Nov 26', 'Dec 3', 'Dec 10', 'Dec 17', 'Dec 23', 'Dec 29'
-                ],
-                tickIndices: [0, 4, 9, 13],
-                deltaShift: -0.9
-            },
-            'ytd': {
-                label: 'Jan 1 – Dec 29, 2026',
-                comparison: 'vs Previous Year',
-                scale: 11.4,
-                dates: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
-                tickIndices: [0, 3, 7, 11],
-                deltaShift: 3.2
-            }
-        };
-
-        // 5 Channels including AFFILIATE — exact baseline totals:
-        // Leads = 245,780 | FTD = 120,420 | Revenue = $6,140,000 | Cost = $1,615,789 (ROI = 3.80x)
-        // Volume = 314,000 | Delivered = 309,752 | Soft = 2,694 | Hard = 1,554 | Opened = 188,070 | Clicks = 113,020
-        const baseChannels = [
-            {
-                id: 'email',
-                name: 'Email',
-                color: '#2563eb',
-                badgeBg: '#eff6ff',
-                icon: `<svg class="w-4 h-4 text-[#2563eb]" fill="currentColor" viewBox="0 0 24 24"><path d="M3.5 6.5A2 2 0 0 1 5.5 4.5h13a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2v-11zm2.1.5l6.4 4.8L18.4 7H5.6zm12.9 1.65l-5.9 4.43a1 1 0 0 1-1.2 0L5.5 8.65V17.5h13V8.65z"/></svg>`,
-                leads: 83565,
-                ftd: 40111,
-                revenue: 2056900,
-                cost: 501683,
-                volume: 104000,
-                delivered: 102440,
-                softBounce: 1040,
-                hardBounce: 520,
-                opened: 62900,
-                clicks: 37490,
-                cohorts: [2.25, 2.90, 3.45, 3.85, 4.10]
-            },
-            {
-                id: 'paid-search',
-                name: 'Paid Search',
-                color: '#7c4dff',
-                badgeBg: '#f3e8ff',
-                icon: `<svg class="w-4 h-4 text-[#7c4dff]" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="5.8"/><path stroke-linecap="round" d="M19.5 19.5l-4.5-4.5"/></svg>`,
-                leads: 63903,
-                ftd: 30673,
-                revenue: 1596400,
-                cost: 443444,
-                volume: 82000,
-                delivered: 80934,
-                softBounce: 656,
-                hardBounce: 410,
-                opened: 48400,
-                clicks: 28490,
-                cohorts: [1.95, 2.55, 3.05, 3.40, 3.60]
-            },
-            {
-                id: 'affiliate',
-                name: 'Affiliate',
-                isNew: true,
-                color: '#f59e0b',
-                badgeBg: '#fffbeb',
-                icon: `<svg class="w-4 h-4 text-[#d97706]" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 13a5 5 0 0 0 7.07 0l2.12-2.12a5 5 0 0 0-7.07-7.07L10.8 5.13"/><path stroke-linecap="round" stroke-linejoin="round" d="M14 11a5 5 0 0 0-7.07 0L4.81 13.12a5 5 0 0 0 7.07 7.07l1.31-1.31"/></svg>`,
-                leads: 44240,
-                ftd: 23890,
-                revenue: 1289400,
-                cost: 299860,
-                volume: 56000,
-                delivered: 55328,
-                softBounce: 448,
-                hardBounce: 224,
-                opened: 34300,
-                clicks: 21580,
-                cohorts: [2.45, 3.10, 3.70, 4.05, 4.30]
-            },
-            {
-                id: 'social',
-                name: 'Social Media',
-                color: '#10b981',
-                badgeBg: '#ecfdf5',
-                icon: `<svg class="w-4 h-4 text-[#10b981]" fill="currentColor" viewBox="0 0 24 24"><circle cx="18" cy="5.5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="18.5" r="2.6"/><path stroke="currentColor" stroke-width="2" d="M8.3 10.7l7.3-3.9M8.3 13.3l7.3 3.9"/></svg>`,
-                leads: 34409,
-                ftd: 16516,
-                revenue: 767500,
-                cost: 239844,
-                volume: 46000,
-                delivered: 45310,
-                softBounce: 368,
-                hardBounce: 322,
-                opened: 27050,
-                clicks: 16270,
-                cohorts: [1.65, 2.20, 2.65, 2.95, 3.20]
-            },
-            {
-                id: 'display',
-                name: 'Display',
-                color: '#0ea5e9',
-                badgeBg: '#f0f9ff',
-                icon: `<svg class="w-4 h-4 text-[#0ea5e9]" fill="currentColor" viewBox="0 0 24 24"><path d="M4 5.5A2 2 0 0 1 6 3.5h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-5v2h2.5a.75.75 0 0 1 0 1.5h-7a.75.75 0 0 1 0-1.5H11v-2H6a2 2 0 0 1-2-2v-9z"/></svg>`,
-                leads: 19663,
-                ftd: 9230,
-                revenue: 429800,
-                cost: 130958,
-                volume: 26000,
-                delivered: 25740,
-                softBounce: 182,
-                hardBounce: 78,
-                opened: 15420,
-                clicks: 9190,
-                cohorts: [1.55, 2.10, 2.55, 2.95, 3.28]
-            }
-        ];
-
-        const baseGames = [
-            { name: 'Fortune Coins', color: '#3b82f6', emoji: 'FC', sessions: 125480, players: 21340, revenue: 1832000, roi: 4.21 },
-            { name: 'Mega Crown', color: '#f59e0b', emoji: 'MC', sessions: 90230, players: 18760, revenue: 1214000, roi: 3.84 },
-            { name: 'Royal Slots', color: '#8b5cf6', emoji: 'RS', sessions: 78440, players: 15320, revenue: 861000, roi: 3.45 },
-            { name: 'Diamond Spin', color: '#06b6d4', emoji: 'DS', sessions: 61150, players: 11280, revenue: 592000, roi: 3.12 },
-            { name: 'Pirate Treasure', color: '#10b981', emoji: 'PT', sessions: 42260, players: 8920, revenue: 345000, roi: 2.68 }
-        ];
-
-        const baseStates = [
-            { state: 'Texas', signUps: 43120, ftdConv: 51.2, revenue: 1128000, roi: 4.05 },
-            { state: 'Florida', signUps: 40290, ftdConv: 49.4, revenue: 1034000, roi: 3.92 },
-            { state: 'New York', signUps: 25410, ftdConv: 48.1, revenue: 658000, roi: 3.64 },
-            { state: 'California', signUps: 23140, ftdConv: 46.8, revenue: 518000, roi: 3.38 },
-            { state: 'Illinois', signUps: 16290, ftdConv: 47.6, revenue: 374000, roi: 3.52 }
-        ];
-
-        // Deterministic normalized daily wave patterns (15 points for smooth consistency)
-        const trendWaves = {
-            signUps: [0.64, 0.72, 0.69, 0.85, 0.92, 0.88, 1.05, 1.24, 1.02, 0.98, 1.15, 1.08, 1.32, 1.19, 1.04],
-            ftd: [0.78, 0.84, 0.71, 0.90, 0.82, 1.08, 0.96, 1.12, 0.98, 1.16, 1.22, 1.01, 1.18, 1.34, 1.09],
-            revenue: [0.58, 0.76, 0.72, 0.88, 0.95, 0.81, 1.12, 1.04, 1.20, 1.06, 1.18, 1.30, 1.14, 1.42, 1.12],
-            redeems: [0.72, 0.88, 0.69, 1.05, 0.96, 1.24, 0.91, 1.18, 0.86, 1.02, 1.14, 0.95, 1.31, 0.98, 1.05],
-            holdRate: [1.18, 1.06, 0.98, 0.92, 0.97, 0.89, 1.04, 1.12, 0.95, 0.86, 0.93, 1.01, 0.88, 0.94, 0.84],
-            avgFtd: [0.88, 0.94, 1.02, 0.96, 1.11, 1.05, 0.92, 0.99, 1.08, 1.02, 1.14, 0.97, 1.06, 1.01, 1.09],
-            roi: [0.84, 0.91, 0.95, 0.92, 1.01, 0.98, 1.04, 1.08, 1.02, 1.06, 1.11, 1.05, 1.14, 1.09, 1.16],
-            repeat: [0.66, 0.74, 0.82, 0.78, 0.91, 0.86, 1.04, 0.99, 1.12, 1.08, 1.16, 1.02, 1.24, 1.15, 1.29]
-        };
-
-        // ============================================================
-        // 2. APPLICATION STATE & FORMATTERS
-        // ============================================================
-        let currentRange = '30d';
-        let currentTableTab = 'roi';
-        let currentDonutMode = 'revenue';
-        let currentTrendMode = 'daily';
-        let searchQuery = '';
-        let sortConfig = { key: 'revenue', dir: 'desc' };
-
-        let sparkCharts = [];
-        let trendCharts = [];
-        let donutChart = null;
-
-        const fmtInt = (n) => Math.round(n).toLocaleString('en-US');
-        const fmtPct = (n, d = 1) => `${n.toFixed(d)}%`;
-        const fmtMoney = (n, compact = true) => {
-            if (!compact) return `$${n.toFixed(2)}`;
-            if (Math.abs(n) >= 1_000_000) return `$${(n / 1_000_000).toFixed(2)}M`;
-            if (Math.abs(n) >= 1_000) return `$${(n / 1_000).toFixed(1)}K`;
-            return `$${Math.round(n)}`;
-        };
-        const fmtCompact = (n) => {
-            if (n >= 1_000_000) return `${(n / 1_000_000).toFixed(2)}M`;
-            if (n >= 1_000) return `${(n / 1_000).toFixed(1)}K`;
-            return `${Math.round(n)}`;
-        };
-
-        function getScaledChannels() {
-            const scale = periodConfigs[currentRange].scale;
-            return baseChannels.map(ch => ({
-                ...ch,
-                leads: Math.round(ch.leads * scale),
-                ftd: Math.round(ch.ftd * scale),
-                revenue: Math.round(ch.revenue * scale),
-                cost: Math.round(ch.cost * scale),
-                volume: Math.round(ch.volume * scale),
-                delivered: Math.round(ch.delivered * scale),
-                softBounce: Math.round(ch.softBounce * scale),
-                hardBounce: Math.round(ch.hardBounce * scale),
-                opened: Math.round(ch.opened * scale),
-                clicks: Math.round(ch.clicks * scale)
-            }));
-        }
-
-        function getSummary() {
-            const scale = periodConfigs[currentRange].scale;
-            const shift = periodConfigs[currentRange].deltaShift;
-
-            const signUps = Math.round(245780 * scale);
-            const ftd = Math.round(120420 * scale);
-            const repeatPurchasers = Math.round(54190 * scale);
-            const activePlayers = Math.round(42810 * scale);
-
-            const purchaseRev = Math.round(6140000 * scale);
-            const repeatRev = Math.round(4160000 * scale);
-            const redeems = Math.round(4180000 * scale);
-            const grossRev = purchaseRev - redeems;
-            const netRev = Math.round(grossRev * 0.8265); // After bonuses & fees (~$1.62M baseline)
-            const cost = Math.round(1615789 * scale);
-
-            const holdRate = (grossRev / purchaseRev) * 100;
-            const roi = purchaseRev / cost;
-            const avgFtd = (purchaseRev - repeatRev) / ftd;
-            const arppuFtd = purchaseRev / ftd;
-            const arppuRepeat = repeatRev / repeatPurchasers;
-            const avgRepeat = 48.6;
-
-            return {
-                signUps, ftd, repeatPurchasers, activePlayers,
-                purchaseRev, repeatRev, redeems, grossRev, netRev,
-                holdRate, roi, avgFtd, arppuFtd, arppuRepeat, avgRepeat,
-                deltas: {
-                    signUps: 12.5 + shift * 0.6,
-                    ftd: 10.8 + shift * 0.5,
-                    purchaseRev: 14.2 + shift * 0.7,
-                    redeems: -3.8 + shift * 0.2,
-                    grossRev: 22.4 + shift * 0.8,
-                    holdRate: -1.6 + shift * 0.15,
-                    roi: 18.2 + shift * 0.4,
-                    repeatRev: 16.8 + shift * 0.5,
-                    avgFtd: 6.4 + shift * 0.2,
-                    avgRepeat: 9.2 + shift * 0.25,
-                    arppuFtd: 5.1 + shift * 0.2,
-                    arppuRepeat: 8.7 + shift * 0.3,
-                    netRev: 19.5 + shift * 0.6,
-                    repeat: 15.1 + shift * 0.5
-                }
-            };
-        }
-
-        function deltaBadge(val) {
-            const up = val >= 0;
-            const cls = up ? 'text-emerald-600' : 'text-rose-600';
-            const arrow = up ? '▲' : '▼';
-            return `<span class="${cls} text-[11px] font-semibold inline-flex items-center gap-0.5 tabular-nums">${arrow} ${Math.abs(val).toFixed(1)}%</span>`;
-        }
-
-        // ============================================================
-        // 3. RENDER FUNCTIONS
-        // ============================================================
-        function renderKPIStrip(sum) {
-            const kpis = [
-                { id: 'sp0', label: 'Sign Ups', value: fmtInt(sum.signUps), delta: sum.deltas.signUps, color: '#0284c7', wave: trendWaves.signUps },
-                { id: 'sp1', label: 'FTD Count', value: fmtInt(sum.ftd), delta: sum.deltas.ftd, color: '#0d9488', wave: trendWaves.ftd },
-                { id: 'sp2', label: 'Purchase Revenue', value: fmtMoney(sum.purchaseRev), delta: sum.deltas.purchaseRev, color: '#2563eb', wave: trendWaves.revenue },
-                { id: 'sp3', label: 'Redeems', value: fmtMoney(sum.redeems), delta: sum.deltas.redeems, color: '#0284c7', wave: trendWaves.redeems },
-                { id: 'sp4', label: 'Gross Revenue', value: fmtMoney(sum.grossRev), valueClass: 'text-emerald-700', delta: sum.deltas.grossRev, color: '#059669', wave: trendWaves.revenue },
-                { id: 'sp5', label: 'Hold Rate %', value: fmtPct(sum.holdRate, 2), delta: sum.deltas.holdRate, color: '#e11d48', wave: trendWaves.holdRate },
-                { id: 'sp6', label: 'ROI', value: `${sum.roi.toFixed(1)}x`, delta: sum.deltas.roi, color: '#0c2340', wave: trendWaves.roi }
-            ];
-
-            const strip = document.getElementById('kpiStrip');
-            strip.innerHTML = kpis.map(k => `
-                <div class="card px-3.5 pt-3.5 pb-2 flex flex-col justify-between min-h-[126px] hover:border-[#cbd5e1] transition">
-                    <div class="text-center">
-                        <span class="block text-[10px] font-bold uppercase tracking-wider text-[#475569] leading-tight">${k.label}</span>
-                        <span class="block text-[21px] font-extrabold tracking-tight ${k.valueClass || 'text-[#0c2340]'} mt-1 leading-none tabular-nums">${k.value}</span>
-                        <div class="mt-1">${deltaBadge(k.delta)}</div>
-                    </div>
-                    <div class="h-[34px] w-full mt-2">
-                        <canvas id="${k.id}"></canvas>
-                    </div>
-                </div>
-            `).join('');
-
-            // Destroy old sparklines
-            sparkCharts.forEach(c => c.destroy());
-            sparkCharts = [];
-
-            kpis.forEach(k => {
-                const ctx = document.getElementById(k.id).getContext('2d');
-                const grad = ctx.createLinearGradient(0, 0, 0, 34);
-                grad.addColorStop(0, `${k.color}28`);
-                grad.addColorStop(1, `${k.color}02`);
-
-                sparkCharts.push(new Chart(ctx, {
-                    type: 'line',
-                    data: {
-                        labels: k.wave.map((_, i) => i),
-                        datasets: [{
-                            data: k.wave,
-                            borderColor: k.color,
-                            backgroundColor: grad,
-                            borderWidth: 1.7,
-                            fill: true,
-                            tension: 0.25,
-                            pointRadius: 0
-                        }]
-                    },
-                    options: {
-                        responsive: true,
-                        maintainAspectRatio: false,
-                        animation: false,
-                        plugins: { legend: { display: false }, tooltip: { enabled: false } },
-                        scales: {
-                            x: { display: false },
-                            y: { display: false, min: Math.min(...k.wave) * 0.85, max: Math.max(...k.wave) * 1.05 }
-                        }
-                    }
-                }));
-            });
-        }
-
-        function renderFunnel(sum) {
-            const ftdConv = (sum.ftd / sum.signUps) * 100;
-            const repConv = (sum.repeatPurchasers / sum.ftd) * 100;
-            const actConv = (sum.activePlayers / sum.repeatPurchasers) * 100;
-
-            const stages = [
-                {
-                    label: 'Sign Ups',
-                    count: fmtInt(sum.signUps),
-                    rate: '—',
-                    width: 'w-[100%]',
-                    clip: 'polygon(0% 0%, 100% 0%, 91% 100%, 9% 100%)',
-                    bg: '#dbeafe',
-                    iconColor: '#1d4ed8',
-                    arrowPct: fmtPct(ftdConv),
-                    icon: `<svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5s-3 1.34-3 3 1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>`
-                },
-                {
-                    label: 'First Time Depositors (FTD)',
-                    count: fmtInt(sum.ftd),
-                    rate: fmtPct(ftdConv),
-                    width: 'w-[84%]',
-                    clip: 'polygon(0% 0%, 100% 0%, 89% 100%, 11% 100%)',
-                    bg: '#d1fae5',
-                    iconColor: '#047857',
-                    arrowPct: fmtPct(repConv),
-                    icon: `<svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M21 7H3a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h18a1 1 0 0 0 1-1V8a1 1 0 0 0-1-1zm-9 7a2 2 0 1 1 0-4 2 2 0 0 1 0 4z"/></svg>`
-                },
-                {
-                    label: 'Repeat Purchasers',
-                    count: fmtInt(sum.repeatPurchasers),
-                    rate: fmtPct(repConv),
-                    width: 'w-[68%]',
-                    clip: 'polygon(0% 0%, 100% 0%, 87% 100%, 13% 100%)',
-                    bg: '#fef3c7',
-                    iconColor: '#b45309',
-                    arrowPct: fmtPct(actConv),
-                    icon: `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 4h2l2.4 10.2a1 1 0 0 0 1 .8h8.9a1 1 0 0 0 1-.8L20 7H6"/><circle cx="9.5" cy="19" r="1.5" fill="currentColor"/><circle cx="16.5" cy="19" r="1.5" fill="currentColor"/></svg>`
-                },
-                {
-                    label: 'Active Players (30 Days)',
-                    count: fmtInt(sum.activePlayers),
-                    rate: fmtPct(actConv),
-                    width: 'w-[54%]',
-                    clip: 'polygon(0% 0%, 100% 0%, 84% 100%, 16% 100%)',
-                    bg: '#e0e7ff',
-                    iconColor: '#4338ca',
-                    arrowPct: null,
-                    icon: `<svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm-7 8a7 7 0 0 1 14 0H5z"/></svg>`
-                },
-                {
-                    label: 'Purchase Revenue',
-                    count: fmtMoney(sum.purchaseRev),
-                    rate: '—',
-                    width: 'w-[42%]',
-                    clip: 'none',
-                    rounded: true,
-                    bg: '#dbeafe',
-                    iconColor: '#1d4ed8',
-                    arrowPct: null,
-                    icon: `<span class="w-6 h-6 rounded-full bg-[#2563eb] text-white text-[13px] font-extrabold flex items-center justify-center shadow-sm">$</span>`
-                }
-            ];
-
-            document.getElementById('funnelContainer').innerHTML = stages.map((st, idx) => `
-                <div>
-                    <div class="grid grid-cols-12 items-center gap-2">
-                        <div class="col-span-7 flex items-center gap-3 min-w-0">
-                            <div class="w-[104px] shrink-0 flex justify-center">
-                                <div class="funnel-step ${st.width} h-9 ${st.rounded ? 'rounded-xl' : ''}"
-                                    style="background:${st.bg}; color:${st.iconColor}; clip-path:${st.clip};">
-                                    ${st.icon}
-                                </div>
-                            </div>
-                            <span class="text-[12px] font-semibold text-[#1e293b] leading-tight">${st.label}</span>
-                        </div>
-                        <span class="col-span-2 text-right text-[12.5px] font-bold text-[#0c2340] tabular-nums">${st.count}</span>
-                        <span class="col-span-3 text-right text-[12px] font-semibold ${st.rate === '—' ? 'text-[#94a3b8]' : 'text-[#475569]'} tabular-nums">${st.rate}</span>
-                    </div>
-                    ${idx < stages.length - 1 ? `
-                        <div class="grid grid-cols-12 items-center gap-2 my-0.5">
-                            <div class="col-span-7 flex items-center gap-3">
-                                <div class="w-[104px] shrink-0 flex justify-center text-[#64748b] text-[12px] font-bold leading-none">↓</div>
-                                ${st.arrowPct ? `<span class="text-[10.5px] font-bold text-[#0c2340] bg-[#f1f5fb] px-1.5 py-0.5 rounded tabular-nums">${st.arrowPct}</span>` : ''}
-                            </div>
-                        </div>
-                    ` : ''}
-                </div>
-            `).join('');
-        }
-
-        function renderRevenueOverview(sum) {
-            const items = [
-                {
-                    title: 'Purchase Revenue',
-                    value: fmtMoney(sum.purchaseRev),
-                    delta: sum.deltas.purchaseRev,
-                    iconBg: '#eff6ff', iconColor: '#2563eb',
-                    icon: `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 4h2l2.4 10.2a1 1 0 0 0 1 .8h8.9a1 1 0 0 0 1-.8L20 7H6"/><circle cx="9.5" cy="19" r="1.4" fill="currentColor"/><circle cx="16.5" cy="19" r="1.4" fill="currentColor"/></svg>`
-                },
-                {
-                    title: 'Repeat Purchase Rev.',
-                    value: fmtMoney(sum.repeatRev),
-                    delta: sum.deltas.repeatRev,
-                    iconBg: '#ecfdf5', iconColor: '#059669',
-                    icon: `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h5M20 20v-5h-5M5.6 15A8 8 0 0 0 19 13M18.4 9A8 8 0 0 0 5 11"/></svg>`
-                },
-                {
-                    title: 'Avg. FTD',
-                    value: fmtMoney(sum.avgFtd, false),
-                    delta: sum.deltas.avgFtd,
-                    iconBg: '#eef2ff', iconColor: '#4f46e5',
-                    icon: `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.2"/><path stroke-linecap="round" d="M6 19c0-2.8 2.7-4.8 6-4.8s6 2 6 4.8"/></svg>`
-                },
-                {
-                    title: 'Avg. Repeat Purchase',
-                    value: fmtMoney(sum.avgRepeat, false),
-                    delta: sum.deltas.avgRepeat,
-                    iconBg: '#fff7ed', iconColor: '#ea580c',
-                    icon: `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h2l2 9h9l2-7H7"/><circle cx="10" cy="19" r="1.3"/><circle cx="17" cy="19" r="1.3"/></svg>`
-                },
-                {
-                    title: 'ARPPU (FTD)',
-                    value: fmtMoney(sum.arppuFtd, false),
-                    delta: sum.deltas.arppuFtd,
-                    iconBg: '#f0fdfa', iconColor: '#0d9488',
-                    icon: `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 18V12M10 18V8M16 18v-5M20 6l-5 4-4-2-5 4"/></svg>`
-                },
-                {
-                    title: 'ARPPU (Repeat)',
-                    value: fmtMoney(sum.arppuRepeat, false),
-                    delta: sum.deltas.arppuRepeat,
-                    iconBg: '#f0f9ff', iconColor: '#0284c7',
-                    icon: `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 19h16M7 15v-4M12 15V7M17 15v-6"/></svg>`
-                },
-                {
-                    title: 'Hold Rate %',
-                    value: fmtPct(sum.holdRate, 2),
-                    delta: sum.deltas.holdRate,
-                    iconBg: '#fff1f2', iconColor: '#e11d48',
-                    icon: `<span class="text-[14px] font-extrabold">%</span>`
-                },
-                {
-                    title: 'Gross Revenue',
-                    subtitle: '(Purchases − Redeems)',
-                    value: fmtMoney(sum.grossRev),
-                    delta: sum.deltas.grossRev,
-                    iconBg: '#ecfdf5', iconColor: '#16a34a',
-                    icon: `<span class="text-[14px] font-extrabold">$</span>`
-                },
-                {
-                    title: 'Net Revenue',
-                    subtitle: '(After Bonuses & Fees)',
-                    value: fmtMoney(sum.netRev),
-                    delta: sum.deltas.netRev,
-                    iconBg: '#f0fdf4', iconColor: '#15803d',
-                    icon: `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3L4 7v5c0 5 3.5 8.5 8 9 4.5-.5 8-4 8-9V7l-8-4z"/><path stroke-linecap="round" stroke-linejoin="round" d="M9.5 12l1.8 1.8 3.7-3.8"/></svg>`
-                }
-            ];
-
-            document.getElementById('revenueOverviewGrid').innerHTML = items.map(item => `
-                <div class="flex items-start gap-3 p-2.5 rounded-xl hover:bg-[#f8fafd] border border-transparent hover:border-[#edf1f7] transition">
-                    <div class="w-9 h-9 rounded-lg flex items-center justify-center shrink-0 mt-0.5"
-                        style="background:${item.iconBg}; color:${item.iconColor};">
-                        ${item.icon}
-                    </div>
-                    <div class="min-w-0">
-                        <span class="block text-[10px] font-bold uppercase tracking-wider text-[#64748b] leading-tight">${item.title}</span>
-                        ${item.subtitle ? `<span class="block text-[9.5px] text-[#94a3b8] leading-tight">${item.subtitle}</span>` : ''}
-                        <span class="block text-[19px] font-extrabold text-[#0c2340] leading-tight mt-0.5 tabular-nums">${item.value}</span>
-                        <div class="mt-0.5">${deltaBadge(item.delta)}</div>
-                    </div>
-                </div>
-            `).join('');
-        }
-
-        function renderSourceTable(channels) {
-            const q = searchQuery.trim().toLowerCase();
-            const filtered = channels.filter(c => c.name.toLowerCase().includes(q));
-
-            const totalLeadsAll = channels.reduce((a, c) => a + c.leads, 0);
-            const totalRevAll = channels.reduce((a, c) => a + c.revenue, 0);
-
-            // Compute sortable fields
-            const enriched = filtered.map(c => ({
-                ...c,
-                pctLeads: (c.leads / totalLeadsAll) * 100,
-                pctRev: (c.revenue / totalRevAll) * 100,
-                ftdConv: (c.ftd / c.leads) * 100,
-                cpa: c.cost / c.ftd,
-                roi: c.revenue / c.cost,
-                delivPct: (c.delivered / c.volume) * 100,
-                softPct: (c.softBounce / c.volume) * 100,
-                hardPct: (c.hardBounce / c.volume) * 100,
-                openPct: (c.opened / c.delivered) * 100,
-                clickPct: (c.clicks / c.delivered) * 100
-            }));
-
-            // Sort rows
-            enriched.sort((a, b) => {
-                const key = sortConfig.key;
-                const valA = a[key];
-                const valB = b[key];
-                if (typeof valA === 'string') {
-                    return sortConfig.dir === 'asc' ? valA.localeCompare(valB) : valB.localeCompare(valA);
-                }
-                return sortConfig.dir === 'asc' ? valA - valB : valB - valA;
-            });
-
-            const sortIcon = (key) => {
-                if (sortConfig.key !== key) return `<span class="text-[#cbd5e1] ml-1">↕</span>`;
-                return `<span class="text-[#2563eb] ml-1">${sortConfig.dir === 'asc' ? '↑' : '↓'}</span>`;
-            };
-
-            const thead = document.getElementById('sourceTableHead');
-            const tbody = document.getElementById('sourceTableBody');
-            const tfoot = document.getElementById('sourceTableFoot');
-
-            if (currentTableTab === 'roi') {
-                thead.innerHTML = `
-                    <tr>
-                        <th data-sort="name" class="sortable py-2.5 px-3">Source${sortIcon('name')}</th>
-                        <th data-sort="leads" class="sortable py-2.5 px-3 text-right">Sign Ups${sortIcon('leads')}</th>
-                        <th data-sort="pctLeads" class="sortable py-2.5 px-3 text-right">% Total${sortIcon('pctLeads')}</th>
-                        <th data-sort="ftd" class="sortable py-2.5 px-3 text-right">FTD Count${sortIcon('ftd')}</th>
-                        <th data-sort="ftdConv" class="sortable py-2.5 px-3 text-right">FTD Conv.${sortIcon('ftdConv')}</th>
-                        <th data-sort="revenue" class="sortable py-2.5 px-3 text-right">Revenue${sortIcon('revenue')}</th>
-                        <th data-sort="cpa" class="sortable py-2.5 px-3 text-right">CPA${sortIcon('cpa')}</th>
-                        <th data-sort="roi" class="sortable py-2.5 px-3 text-right">ROI${sortIcon('roi')}</th>
-                    </tr>
-                `;
-
-                if (!enriched.length) {
-                    tbody.innerHTML = `<tr><td colspan="8" class="py-8 text-center text-[#64748b]">No sources matched "${searchQuery}".</td></tr>`;
-                    tfoot.innerHTML = '';
-                } else {
-                    tbody.innerHTML = enriched.map(c => `
-                        <tr class="hover:bg-[#f6f9ff] transition ${c.isNew ? 'bg-amber-50/35' : ''}">
-                            <td class="py-2.5 px-3">
-                                <div class="flex items-center gap-2.5">
-                                    <span class="w-7 h-7 rounded-lg flex items-center justify-center shrink-0" style="background:${c.badgeBg}">${c.icon}</span>
-                                    <span class="font-semibold text-[#0c2340]">${c.name}</span>
-                                    ${c.isNew ? `<span class="text-[9.5px] font-bold uppercase tracking-wide text-amber-800 bg-amber-100 border border-amber-200 px-1.5 py-0.5 rounded">Added</span>` : ''}
-                                </div>
-                            </td>
-                            <td class="py-2.5 px-3 text-right tabular-nums">${fmtInt(c.leads)}</td>
-                            <td class="py-2.5 px-3 text-right tabular-nums text-[#475569]">${fmtPct(c.pctLeads)}</td>
-                            <td class="py-2.5 px-3 text-right tabular-nums">${fmtInt(c.ftd)}</td>
-                            <td class="py-2.5 px-3 text-right tabular-nums">${fmtPct(c.ftdConv)}</td>
-                            <td class="py-2.5 px-3 text-right tabular-nums font-semibold text-[#0c2340]">${fmtMoney(c.revenue)}</td>
-                            <td class="py-2.5 px-3 text-right tabular-nums text-[#475569]">${fmtMoney(c.cpa, false)}</td>
-                            <td class="py-2.5 px-3 text-right tabular-nums">
-                                <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11.5px] font-bold ${c.roi >= 4.0 ? 'bg-emerald-50 text-emerald-700' : 'bg-blue-50 text-blue-700'}">
-                                    ${c.roi.toFixed(2)}x
-                                </span>
-                            </td>
-                        </tr>
-                    `).join('');
-
-                    const tLeads = enriched.reduce((a, c) => a + c.leads, 0);
-                    const tFtd = enriched.reduce((a, c) => a + c.ftd, 0);
-                    const tRev = enriched.reduce((a, c) => a + c.revenue, 0);
-                    const tCost = enriched.reduce((a, c) => a + c.cost, 0);
-                    tfoot.innerHTML = `
-                        <tr>
-                            <td class="py-2.5 px-3">${q ? 'Filtered Total' : 'Total'}</td>
-                            <td class="py-2.5 px-3 text-right tabular-nums">${fmtInt(tLeads)}</td>
-                            <td class="py-2.5 px-3 text-right tabular-nums">${fmtPct((tLeads / totalLeadsAll) * 100)}</td>
-                            <td class="py-2.5 px-3 text-right tabular-nums">${fmtInt(tFtd)}</td>
-                            <td class="py-2.5 px-3 text-right tabular-nums">${fmtPct((tFtd / tLeads) * 100)}</td>
-                            <td class="py-2.5 px-3 text-right tabular-nums">${fmtMoney(tRev)}</td>
-                            <td class="py-2.5 px-3 text-right tabular-nums">${fmtMoney(tCost / tFtd, false)}</td>
-                            <td class="py-2.5 px-3 text-right tabular-nums">${(tRev / tCost).toFixed(2)}x</td>
-                        </tr>
-                    `;
-                }
-            } else {
-                // Original v1 Delivery & Engagement columns + Total row + Affiliate!
-                thead.innerHTML = `
-                    <tr>
-                        <th data-sort="name" class="sortable py-2.5 px-3">Channel${sortIcon('name')}</th>
-                        <th data-sort="leads" class="sortable py-2.5 px-3 text-right">Total Leads${sortIcon('leads')}</th>
-                        <th data-sort="volume" class="sortable py-2.5 px-3 text-right">Volume${sortIcon('volume')}</th>
-                        <th data-sort="delivered" class="sortable py-2.5 px-3 text-right">Delivered${sortIcon('delivered')}</th>
-                        <th data-sort="softBounce" class="sortable py-2.5 px-3 text-right">Soft Bounce${sortIcon('softBounce')}</th>
-                        <th data-sort="hardBounce" class="sortable py-2.5 px-3 text-right">Hard Bounce${sortIcon('hardBounce')}</th>
-                        <th data-sort="opened" class="sortable py-2.5 px-3 text-right">Opened${sortIcon('opened')}</th>
-                        <th data-sort="clicks" class="sortable py-2.5 px-3 text-right">Clicks${sortIcon('clicks')}</th>
-                    </tr>
-                `;
-
-                if (!enriched.length) {
-                    tbody.innerHTML = `<tr><td colspan="8" class="py-8 text-center text-[#64748b]">No channels matched "${searchQuery}".</td></tr>`;
-                    tfoot.innerHTML = '';
-                } else {
-                    tbody.innerHTML = enriched.map(c => `
-                        <tr class="hover:bg-[#f6f9ff] transition ${c.isNew ? 'bg-amber-50/35' : ''}">
-                            <td class="py-2.5 px-3">
-                                <div class="flex items-center gap-2.5">
-                                    <span class="w-7 h-7 rounded-lg flex items-center justify-center shrink-0" style="background:${c.badgeBg}">${c.icon}</span>
-                                    <span class="font-semibold text-[#0c2340]">${c.name}</span>
-                                    ${c.isNew ? `<span class="text-[9.5px] font-bold uppercase tracking-wide text-amber-800 bg-amber-100 border border-amber-200 px-1.5 py-0.5 rounded">Added</span>` : ''}
-                                </div>
-                            </td>
-                            <td class="py-2.5 px-3 text-right tabular-nums">${fmtInt(c.leads)}</td>
-                            <td class="py-2.5 px-3 text-right tabular-nums">${fmtInt(c.volume)}</td>
-                            <td class="py-2.5 px-3 text-right tabular-nums">${fmtInt(c.delivered)} <span class="text-[#64748b]">(${fmtPct(c.delivPct)})</span></td>
-                            <td class="py-2.5 px-3 text-right tabular-nums">${fmtInt(c.softBounce)} <span class="text-[#64748b]">(${fmtPct(c.softPct)})</span></td>
-                            <td class="py-2.5 px-3 text-right tabular-nums">${fmtInt(c.hardBounce)} <span class="text-[#64748b]">(${fmtPct(c.hardPct)})</span></td>
-                            <td class="py-2.5 px-3 text-right tabular-nums">${fmtInt(c.opened)} <span class="text-[#64748b]">(${fmtPct(c.openPct)})</span></td>
-                            <td class="py-2.5 px-3 text-right tabular-nums">${fmtInt(c.clicks)} <span class="text-[#64748b]">(${fmtPct(c.clickPct)})</span></td>
-                        </tr>
-                    `).join('');
-
-                    const tLeads = enriched.reduce((a, c) => a + c.leads, 0);
-                    const tVol = enriched.reduce((a, c) => a + c.volume, 0);
-                    const tDel = enriched.reduce((a, c) => a + c.delivered, 0);
-                    const tSoft = enriched.reduce((a, c) => a + c.softBounce, 0);
-                    const tHard = enriched.reduce((a, c) => a + c.hardBounce, 0);
-                    const tOpen = enriched.reduce((a, c) => a + c.opened, 0);
-                    const tClicks = enriched.reduce((a, c) => a + c.clicks, 0);
-                    tfoot.innerHTML = `
-                        <tr>
-                            <td class="py-2.5 px-3">${q ? 'Filtered Total' : 'Total'}</td>
-                            <td class="py-2.5 px-3 text-right tabular-nums">${fmtInt(tLeads)}</td>
-                            <td class="py-2.5 px-3 text-right tabular-nums">${fmtInt(tVol)}</td>
-                            <td class="py-2.5 px-3 text-right tabular-nums">${fmtInt(tDel)} (${fmtPct((tDel / tVol) * 100)})</td>
-                            <td class="py-2.5 px-3 text-right tabular-nums">${fmtInt(tSoft)} (${fmtPct((tSoft / tVol) * 100)})</td>
-                            <td class="py-2.5 px-3 text-right tabular-nums">${fmtInt(tHard)} (${fmtPct((tHard / tVol) * 100)})</td>
-                            <td class="py-2.5 px-3 text-right tabular-nums">${fmtInt(tOpen)} (${fmtPct((tOpen / tDel) * 100)})</td>
-                            <td class="py-2.5 px-3 text-right tabular-nums">${fmtInt(tClicks)} (${fmtPct((tClicks / tDel) * 100)})</td>
-                        </tr>
-                    `;
-                }
-            }
-
-            // Attach sorting handlers
-            thead.querySelectorAll('th.sortable').forEach(th => {
-                th.addEventListener('click', () => {
-                    const key = th.dataset.sort;
-                    if (sortConfig.key === key) {
-                        sortConfig.dir = sortConfig.dir === 'asc' ? 'desc' : 'asc';
-                    } else {
-                        sortConfig.key = key;
-                        sortConfig.dir = key === 'name' ? 'asc' : 'desc';
-                    }
-                    renderSourceTable(getScaledChannels());
-                });
-            });
-
-            // Active search badge
-            const chip = document.getElementById('activeFilterChip');
-            if (q) {
-                chip.classList.remove('hidden');
-                chip.textContent = `Filtered: "${searchQuery.trim()}" · ${filtered.length} channel${filtered.length === 1 ? '' : 's'}`;
-            } else {
-                chip.classList.add('hidden');
-            }
-        }
-
-        function renderDonut(channels) {
-            const isRev = currentDonutMode === 'revenue';
-            const values = channels.map(c => isRev ? c.revenue : c.leads);
-            const total = values.reduce((a, b) => a + b, 0);
-
-            document.getElementById('donutTitle').textContent = isRev
-                ? 'Purchase Revenue by Source'
-                : 'Leads / Sign Ups by Source';
-            document.getElementById('donutCenterValue').textContent = isRev
-                ? fmtMoney(total)
-                : fmtCompact(total);
-            document.getElementById('donutCenterLabel').textContent = isRev ? 'Total Rev' : 'Total Leads';
-
-            document.getElementById('donutLegend').innerHTML = channels.map((c, idx) => {
-                const val = values[idx];
-                const pct = (val / total) * 100;
-                return `
-                    <li class="flex items-center justify-between gap-2">
-                        <div class="flex items-center gap-2 min-w-0">
-                            <span class="w-2.5 h-2.5 rounded-sm shrink-0" style="background:${c.color}"></span>
-                            <span class="font-semibold text-[#1e293b] truncate">${c.name}</span>
-                        </div>
-                        <div class="text-right tabular-nums shrink-0 leading-tight">
-                            <span class="font-bold text-[#0c2340]">${isRev ? fmtMoney(val) : fmtCompact(val)}</span>
-                            <span class="text-[#64748b] ml-1">(${fmtPct(pct)})</span>
-                        </div>
-                    </li>
-                `;
-            }).join('');
-
-            if (donutChart) donutChart.destroy();
-            const ctx = document.getElementById('channelsDonut').getContext('2d');
-            donutChart = new Chart(ctx, {
-                type: 'doughnut',
-                data: {
-                    labels: channels.map(c => c.name),
-                    datasets: [{
-                        data: values,
-                        backgroundColor: channels.map(c => c.color),
-                        borderWidth: 2,
-                        borderColor: '#ffffff',
-                        hoverOffset: 6
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: true,
-                    cutout: '62%',
-                    plugins: {
-                        legend: { display: false },
-                        tooltip: {
-                            backgroundColor: '#0c2340',
-                            titleFont: { family: 'Inter', size: 12, weight: '600' },
-                            bodyFont: { family: 'Inter', size: 12 },
-                            padding: 10,
-                            cornerRadius: 8,
-                            callbacks: {
-                                label: (ctx) => {
-                                    const raw = ctx.parsed;
-                                    const pct = (raw / total) * 100;
-                                    return isRev
-                                        ? ` ${fmtMoney(raw)} (${fmtPct(pct)})`
-                                        : ` ${fmtInt(raw)} leads (${fmtPct(pct)})`;
-                                }
-                            }
-                        }
-                    }
-                }
-            });
-        }
-
-        function renderInsights(channels) {
-            const scale = periodConfigs[currentRange].scale;
-
-            // 1. Games
-            document.getElementById('gamesTableBody').innerHTML = baseGames.map(g => `
-                <tr class="hover:bg-[#f6f9ff] transition">
-                    <td class="py-2 pr-2">
-                        <div class="flex items-center gap-2">
-                            <span class="w-6 h-6 rounded-md text-white text-[10px] font-bold flex items-center justify-center shrink-0"
-                                style="background:${g.color}">${g.emoji}</span>
-                            <span class="font-semibold text-[#0c2340]">${g.name}</span>
-                        </div>
-                    </td>
-                    <td class="py-2 px-2 text-right tabular-nums text-[#334155]">${fmtInt(g.sessions * scale)}</td>
-                    <td class="py-2 px-2 text-right tabular-nums text-[#334155]">${fmtInt(g.players * scale)}</td>
-                    <td class="py-2 px-2 text-right tabular-nums font-semibold text-[#0c2340]">${fmtMoney(g.revenue * scale)}</td>
-                    <td class="py-2 pl-2 text-right tabular-nums font-bold ${g.roi >= 3.5 ? 'text-emerald-600' : 'text-[#334155]'}">${g.roi.toFixed(2)}x</td>
-                </tr>
-            `).join('');
-
-            // 2. Cohort Aging (also filtered by searchQuery & includes Affiliate!)
-            const q = searchQuery.trim().toLowerCase();
-            const filteredCohorts = channels.filter(c => c.name.toLowerCase().includes(q));
-
-            const cohortStyle = (v) => {
-                if (v >= 3.8) return 'bg-emerald-50 text-emerald-700';
-                if (v >= 3.0) return 'bg-blue-50 text-blue-700';
-                if (v >= 2.2) return 'bg-slate-100 text-slate-700';
-                return 'bg-slate-50 text-slate-600';
-            };
-
-            document.getElementById('cohortTableBody').innerHTML = filteredCohorts.length
-                ? filteredCohorts.map(c => `
-                    <tr class="hover:bg-[#f6f9ff] transition ${c.isNew ? 'bg-amber-50/35' : ''}">
-                        <td class="py-2 pr-2">
-                            <div class="flex items-center gap-1.5">
-                                <span class="w-2 h-2 rounded-full shrink-0" style="background:${c.color}"></span>
-                                <span class="font-semibold text-[#0c2340]">${c.name}</span>
-                            </div>
-                        </td>
-                        ${c.cohorts.map(v => `
-                            <td class="py-2 px-1 text-center tabular-nums">
-                                <span class="cohort-cell text-[11px] ${cohortStyle(v)}">${v.toFixed(2)}x</span>
-                            </td>
-                        `).join('')}
-                    </tr>
-                `).join('')
-                : `<tr><td colspan="6" class="py-6 text-center text-[#64748b]">No sources matched "${searchQuery}".</td></tr>`;
-
-            // 3. States
-            document.getElementById('statesTableBody').innerHTML = baseStates.map(s => `
-                <tr class="hover:bg-[#f6f9ff] transition">
-                    <td class="py-2 pr-2 font-semibold text-[#0c2340]">${s.state}</td>
-                    <td class="py-2 px-2 text-right tabular-nums text-[#334155]">${fmtInt(s.signUps * scale)}</td>
-                    <td class="py-2 px-2 text-right tabular-nums text-[#334155]">${fmtPct(s.ftdConv)}</td>
-                    <td class="py-2 px-2 text-right tabular-nums font-semibold text-[#0c2340]">${fmtMoney(s.revenue * scale)}</td>
-                    <td class="py-2 pl-2 text-right tabular-nums font-bold ${s.roi >= 3.9 ? 'text-emerald-600' : 'text-[#334155]'}">${s.roi.toFixed(2)}x</td>
-                </tr>
-            `).join('');
-        }
-
-        // Convert base normalized wave to Daily / 7-Day MA / MTD values
-        function buildSeries(wave, targetTotal, isRate, len) {
-            // Resample wave to length `len`
-            const sampled = Array.from({ length: len }, (_, i) => {
-                const pos = (i / (len - 1)) * (wave.length - 1);
-                const lo = Math.floor(pos);
-                const hi = Math.min(wave.length - 1, Math.ceil(pos));
-                const frac = pos - lo;
-                return wave[lo] * (1 - frac) + wave[hi] * frac;
-            });
-
-            if (isRate) {
-                const mean = sampled.reduce((a, b) => a + b, 0) / sampled.length;
-                const daily = sampled.map(v => (v / mean) * targetTotal);
-                if (currentTrendMode === 'daily') return daily;
-                if (currentTrendMode === 'ma7') {
-                    return daily.map((_, i) => {
-                        const start = Math.max(0, i - 2);
-                        const slice = daily.slice(start, i + 1);
-                        return slice.reduce((a, b) => a + b, 0) / slice.length;
-                    });
-                }
-                // Running average for MTD on rate metrics
-                return daily.map((_, i) => {
-                    const slice = daily.slice(0, i + 1);
-                    return slice.reduce((a, b) => a + b, 0) / slice.length;
-                });
-            }
-
-            // Volume metrics sum to targetTotal
-            const sumW = sampled.reduce((a, b) => a + b, 0);
-            const daily = sampled.map(v => (v / sumW) * targetTotal);
-
-            if (currentTrendMode === 'daily') return daily;
-            if (currentTrendMode === 'ma7') {
-                return daily.map((_, i) => {
-                    const start = Math.max(0, i - 3);
-                    const slice = daily.slice(start, i + 1);
-                    return slice.reduce((a, b) => a + b, 0) / slice.length;
-                });
-            }
-            // MTD cumulative
-            let acc = 0;
-            return daily.map(v => {
-                acc += v;
-                return acc;
-            });
-        }
-
-        function renderTrends(sum) {
-            const cfg = periodConfigs[currentRange];
-            const len = cfg.dates.length;
-
-            const specs = [
-                { id: 'tr0', title: 'Sign Ups', headline: fmtInt(sum.signUps), delta: sum.deltas.signUps, color: '#7c3aed', wave: trendWaves.signUps, total: sum.signUps, isRate: false, yFmt: (v) => fmtCompact(v) },
-                { id: 'tr1', title: 'FTD Count', headline: fmtInt(sum.ftd), delta: sum.deltas.ftd, color: '#10b981', wave: trendWaves.ftd, total: sum.ftd, isRate: false, yFmt: (v) => fmtCompact(v) },
-                { id: 'tr2', title: 'Purchase Revenue', headline: fmtMoney(sum.purchaseRev), delta: sum.deltas.purchaseRev, color: '#2563eb', wave: trendWaves.revenue, total: sum.purchaseRev, isRate: false, yFmt: (v) => fmtMoney(v) },
-                { id: 'tr3', title: 'Redeems', headline: fmtMoney(sum.redeems), delta: sum.deltas.redeems, color: '#ef4444', wave: trendWaves.redeems, total: sum.redeems, isRate: false, yFmt: (v) => fmtMoney(v) },
-                { id: 'tr4', title: 'Hold Rate %', headline: fmtPct(sum.holdRate, 2), delta: sum.deltas.holdRate, color: '#f59e0b', wave: trendWaves.holdRate, total: sum.holdRate, isRate: true, yFmt: (v) => `${v.toFixed(0)}%` },
-                { id: 'tr5', title: 'Avg. FTD', headline: fmtMoney(sum.avgFtd, false), delta: sum.deltas.avgFtd, color: '#06b6d4', wave: trendWaves.avgFtd, total: sum.avgFtd, isRate: true, yFmt: (v) => `$${v.toFixed(0)}` },
-                { id: 'tr6', title: 'ROI', headline: `${sum.roi.toFixed(1)}x`, delta: sum.deltas.roi, color: '#0c2340', wave: trendWaves.roi, total: sum.roi, isRate: true, yFmt: (v) => `${v.toFixed(1)}x` },
-                { id: 'tr7', title: 'Repeat Purchasers', headline: fmtInt(sum.repeatPurchasers), delta: sum.deltas.repeat, color: '#ec4899', wave: trendWaves.repeat, total: sum.repeatPurchasers, isRate: false, yFmt: (v) => fmtCompact(v) }
-            ];
-
-            document.getElementById('trendsGrid').innerHTML = specs.map(s => `
-                <div class="card p-4 flex flex-col">
-                    <div class="flex items-start justify-between gap-2 mb-2">
-                        <div>
-                            <span class="block text-[11.5px] font-semibold text-[#475569]">${s.title}</span>
-                            <span class="block text-[19px] font-extrabold text-[#0c2340] leading-tight mt-0.5 tabular-nums">${s.headline}</span>
-                        </div>
-                        <div class="pt-0.5">${deltaBadge(s.delta)}</div>
-                    </div>
-                    <div class="h-[118px] w-full mt-1">
-                        <canvas id="${s.id}"></canvas>
-                    </div>
-                </div>
-            `).join('');
-
-            trendCharts.forEach(c => c.destroy());
-            trendCharts = [];
-
-            specs.forEach(s => {
-                const data = buildSeries(s.wave, s.total, s.isRate, len);
-                const ctx = document.getElementById(s.id).getContext('2d');
-                const grad = ctx.createLinearGradient(0, 0, 0, 118);
-                grad.addColorStop(0, `${s.color}26`);
-                grad.addColorStop(1, `${s.color}02`);
-
-                trendCharts.push(new Chart(ctx, {
-                    type: 'line',
-                    data: {
-                        labels: cfg.dates,
-                        datasets: [{
-                            data,
-                            borderColor: s.color,
-                            backgroundColor: grad,
-                            borderWidth: 1.9,
-                            fill: true,
-                            tension: currentTrendMode === 'ma7' ? 0.35 : 0.15,
-                            pointRadius: 0,
-                            pointHoverRadius: 3.5,
-                            pointHoverBackgroundColor: '#ffffff',
-                            pointHoverBorderColor: s.color,
-                            pointHoverBorderWidth: 2
-                        }]
-                    },
-                    options: {
-                        responsive: true,
-                        maintainAspectRatio: false,
-                        interaction: { mode: 'index', intersect: false },
-                        plugins: {
-                            legend: { display: false },
-                            tooltip: {
-                                backgroundColor: '#0c2340',
-                                titleFont: { family: 'Inter', size: 11, weight: '600' },
-                                bodyFont: { family: 'Inter', size: 11 },
-                                padding: 8,
-                                cornerRadius: 7,
-                                callbacks: {
-                                    label: (ctx) => ` ${s.title}: ${s.yFmt(ctx.parsed.y)}`
-                                }
-                            }
-                        },
-                        scales: {
-                            x: {
-                                grid: { display: false },
-                                border: { color: '#e2e8f0' },
-                                ticks: {
-                                    autoSkip: false,
-                                    maxRotation: 0,
-                                    color: '#64748b',
-                                    font: { family: 'Inter', size: 10 },
-                                    callback: (_, idx) => cfg.tickIndices.includes(idx) ? cfg.dates[idx] : ''
-                                }
-                            },
-                            y: {
-                                beginAtZero: !s.isRate,
-                                border: { display: false },
-                                grid: { color: '#f1f5f9', drawTicks: false },
-                                ticks: {
-                                    maxTicksLimit: 4,
-                                    color: '#64748b',
-                                    font: { family: 'Inter', size: 10 },
-                                    padding: 6,
-                                    callback: (val) => s.yFmt(val)
-                                }
-                            }
-                        }
-                    }
-                }));
-            });
-        }
-
-        function renderAll() {
-            const sum = getSummary();
-            const channels = getScaledChannels();
-            const cfg = periodConfigs[currentRange];
-
-            document.getElementById('selectedDateLabel').textContent = cfg.label;
-            document.getElementById('comparisonLabel').textContent = cfg.comparison;
-
-            renderKPIStrip(sum);
-            renderFunnel(sum);
-            renderRevenueOverview(sum);
-            renderSourceTable(channels);
-            renderDonut(channels);
-            renderInsights(channels);
-            renderTrends(sum);
-        }
-
-        // ============================================================
-        // 4. EVENT LISTENERS
-        // ============================================================
-        // Search
-        const searchInput = document.getElementById('searchInput');
-        const clearSearchBtn = document.getElementById('clearSearchBtn');
-
-        searchInput.addEventListener('input', (e) => {
-            searchQuery = e.target.value;
-            clearSearchBtn.classList.toggle('hidden', !searchQuery.trim());
-            const ch = getScaledChannels();
-            renderSourceTable(ch);
-            renderInsights(ch);
-        });
-
-        clearSearchBtn.addEventListener('click', () => {
-            searchInput.value = '';
-            searchQuery = '';
-            clearSearchBtn.classList.add('hidden');
-            const ch = getScaledChannels();
-            renderSourceTable(ch);
-            renderInsights(ch);
-        });
-
-        // Date Range Dropdown
-        const dateBtn = document.getElementById('dateDropdownBtn');
-        const dateMenu = document.getElementById('dateDropdownMenu');
-
-        dateBtn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            dateMenu.classList.toggle('hidden');
-        });
-
-        document.querySelectorAll('.range-option').forEach(opt => {
-            opt.addEventListener('click', () => {
-                currentRange = opt.dataset.range;
-                document.querySelectorAll('.range-option').forEach(o => {
-                    const active = o === opt;
-                    o.classList.toggle('bg-[#eff6ff]', active);
-                    const spans = o.querySelectorAll('span');
-                    spans[0].classList.toggle('text-[#2563eb]', active);
-                    spans[0].classList.toggle('font-semibold', active);
-                    spans[0].classList.toggle('text-[#0f172a]', !active);
-                    spans[0].classList.toggle('font-medium', !active);
-                    spans[1].classList.toggle('text-[#2563eb]/80', active);
-                    spans[1].classList.toggle('text-[#64748b]', !active);
-                });
-                dateMenu.classList.add('hidden');
-                renderAll();
-            });
-        });
-
-        document.addEventListener('click', () => dateMenu.classList.add('hidden'));
-
-        // Table Tabs (Performance & ROI vs Delivery & Funnel)
-        document.querySelectorAll('.table-tab').forEach(btn => {
-            btn.addEventListener('click', () => {
-                currentTableTab = btn.dataset.tab;
-                document.querySelectorAll('.table-tab').forEach(b => {
-                    const active = b === btn;
-                    b.classList.toggle('bg-[#0c2340]', active);
-                    b.classList.toggle('text-white', active);
-                    b.classList.toggle('shadow-sm', active);
-                    b.classList.toggle('text-[#475569]', !active);
-                });
-                renderSourceTable(getScaledChannels());
-            });
-        });
-
-        // Donut Toggle (Rev vs Leads)
-        document.querySelectorAll('.donut-toggle').forEach(btn => {
-            btn.addEventListener('click', () => {
-                currentDonutMode = btn.dataset.donut;
-                document.querySelectorAll('.donut-toggle').forEach(b => {
-                    const active = b === btn;
-                    b.classList.toggle('bg-[#0c2340]', active);
-                    b.classList.toggle('text-white', active);
-                    b.classList.toggle('text-[#475569]', !active);
-                });
-                renderDonut(getScaledChannels());
-            });
-        });
-
-        // Trends Toggle (Daily / 7-Day MA / MTD)
-        document.querySelectorAll('.trend-toggle').forEach(btn => {
-            btn.addEventListener('click', () => {
-                currentTrendMode = btn.dataset.trend;
-                document.querySelectorAll('.trend-toggle').forEach(b => {
-                    const active = b === btn;
-                    b.classList.toggle('bg-[#0c2340]', active);
-                    b.classList.toggle('text-white', active);
-                    b.classList.toggle('text-[#475569]', !active);
-                });
-                renderTrends(getSummary());
-            });
-        });
-
-        // Sidebar Navigation & Mobile Drawer
-        const sidebar = document.getElementById('sidebar');
-        const overlay = document.getElementById('sidebarOverlay');
-        const closeDrawer = () => {
-            sidebar.classList.remove('open');
-            overlay.classList.add('hidden');
-        };
-
-        document.getElementById('openSidebarBtn').addEventListener('click', () => {
-            sidebar.classList.add('open');
-            overlay.classList.remove('hidden');
-        });
-        document.getElementById('closeSidebarBtn').addEventListener('click', closeDrawer);
-        overlay.addEventListener('click', closeDrawer);
-
-        document.querySelectorAll('.sidebar-link').forEach(link => {
-            link.addEventListener('click', () => {
-                document.querySelectorAll('.sidebar-link').forEach(l => l.classList.remove('active'));
-                link.classList.add('active');
-                const target = document.getElementById(link.dataset.section);
-                if (target) {
-                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                }
-                closeDrawer();
-            });
-        });
-
-        // Initial Render
-        renderAll();
-    </script>
+    <button id="closeSB" class="lg:hidden p-1 text-[#64748b]">✕</button>
+  </div>
+  <div class="px-4 pt-3 pb-1 text-[10px] font-bold uppercase tracking-wider text-[#94a3b8]">Dashboards (8)</div>
+  <nav id="sNav" class="flex-1 px-2.5 pb-3 space-y-1 overflow-y-auto scb"></nav>
+  <div class="p-3 border-t border-[#f0f3f8]">
+    <div class="rounded-xl bg-[#f8fafd] border border-[#e4e9f2] p-2.5 text-[10.5px]">
+      <div class="flex justify-between font-bold text-[#475569] uppercase"><span>Data Sync</span><span class="text-emerald-600">● Live</span></div>
+      <p class="font-semibold text-[#0c2340] mt-0.5">5 Channels · 12 States</p>
+      <p class="text-[#64748b]">Incl. Affiliate &amp; targets</p>
+    </div>
+  </div>
+</aside>
+
+<div class="flex-1 min-w-0 flex flex-col">
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-[#e4e9f2]">
+    <div class="max-w-[1560px] mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <button id="openSB" class="lg:hidden p-2 rounded-lg border border-[#e4e9f2] text-[#0c2340]">☰</button>
+        <div class="min-w-0">
+          <h1 id="pTitle" class="text-[19px] sm:text-[22px] font-extrabold tracking-tight text-[#0c2340] truncate">Executive Overview</h1>
+          <p id="pSub" class="text-[12px] text-[#64748b] truncate">Business KPIs vs. monthly targets</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 flex-wrap sm:flex-nowrap w-full sm:w-auto justify-end">
+        <div class="relative flex-1 sm:flex-none sm:w-[225px]">
+          <input id="qIn" type="text" placeholder="Search channels (e.g. Affiliate)..." class="w-full h-9 pl-3.5 pr-7 rounded-lg bg-[#f4f6fb] border border-[#e2e8f0] text-[12px] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#2563eb]/20"/>
+          <button id="qClr" class="hidden absolute right-2 top-1/2 -translate-y-1/2 text-[#64748b] text-xs">✕</button>
+        </div>
+        <div class="relative">
+          <button id="dBtn" class="flex items-center gap-2 bg-white border border-[#dce3ef] text-[#2563eb] text-[12px] font-semibold h-9 px-3 rounded-lg shadow-sm whitespace-nowrap"><span id="dLbl">Nov 30 – Dec 29, 2026</span> ▾</button>
+          <div id="dMenu" class="hidden absolute right-0 mt-2 w-52 bg-white border border-[#e4e9f2] rounded-xl shadow-lg py-1 z-50 text-[12px]">
+            <button data-r="7d" class="ropt w-full text-left px-3.5 py-2 hover:bg-[#f4f6fb] flex justify-between"><span>Last 7 days</span><span class="text-[#64748b]">Dec 23–29</span></button>
+            <button data-r="30d" class="ropt w-full text-left px-3.5 py-2 bg-[#eff6ff] font-semibold text-[#2563eb] flex justify-between"><span>Last 30 days</span><span>Nov 30–Dec 29</span></button>
+            <button data-r="90d" class="ropt w-full text-left px-3.5 py-2 hover:bg-[#f4f6fb] flex justify-between"><span>Last 90 days</span><span class="text-[#64748b]">Oct 1–Dec 29</span></button>
+            <button data-r="ytd" class="ropt w-full text-left px-3.5 py-2 hover:bg-[#f4f6fb] flex justify-between"><span>This Year</span><span class="text-[#64748b]">Jan 1–Dec 29</span></button>
+          </div>
+        </div>
+        <div class="hidden sm:flex items-center gap-1.5 bg-white border border-[#dce3ef] text-[#0c2340] text-[12px] font-semibold h-9 px-2.5 rounded-lg">
+          <span class="w-5 h-5 rounded-full bg-[#0c2340] text-white text-[10px] flex items-center justify-center">JD</span>Internal
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-[1560px] w-full mx-auto px-4 sm:px-6 py-4 space-y-4 flex-1">
+    <div class="flex items-center justify-between flex-wrap gap-2">
+      <div class="flex items-center gap-2">
+        <span id="vBadge" class="text-[11px] font-semibold text-[#0c2340] bg-white border border-[#dce3ef] px-2.5 py-0.5 rounded-full">Dashboard 1 of 8</span>
+        <span id="fChip" class="hidden text-[11px] font-semibold text-amber-800 bg-amber-50 border border-amber-200 px-2.5 py-0.5 rounded-full"></span>
+      </div>
+      <span id="cmpLbl" class="text-[11.5px] text-[#64748b] font-medium ml-auto">vs Previous 30 Days</span>
+    </div>
+    <div id="root" class="space-y-4"></div>
+    <footer class="pt-2 pb-4 text-center text-[11px] text-[#64748b] italic">All metrics reflect the selected date range and account filter. Baseline figures reconciled for management review.</footer>
+  </main>
+</div>
+
+<script>
+const $=id=>document.getElementById(id),
+NAV=[
+ ['overview','Executive Overview','Business KPIs vs. monthly targets','Search channels (e.g. Affiliate)...','M12 3L3 10.5h2.5V20h5v-5.5h3V20h5v-9.5H21z'],
+ ['acquisition','Acquisition','Channels, publishers & profitability','Search channels or publishers...','M18 5.5a2.5 2.5 0 1 0 0 .1M6 12a2.5 2.5 0 1 0 0 .1M18 18.5a2.5 2.5 0 1 0 0 .1M8.3 10.8l7.4-4M8.3 13.2l7.4 4'],
+ ['players','Players & Retention','Cohorts, lifecycle & LTV','Search cohort or source...','M12 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zm-7 8.5c0-3.2 3.1-5.5 7-5.5s7 2.3 7 5.5'],
+ ['promotions','Promotions & Bonuses','Campaigns & incremental profit','Search promotions...','M20 12v8H4v-8M2 7h20v5H2zM12 7v13'],
+ ['states','State Performance','Geographic profit & eligibility','Search states or status...','M12 21s7-6.1 7-11.2A7 7 0 0 0 5 9.8C5 14.9 12 21 12 21z'],
+ ['games','Games & Providers','GGR, RTP & game performance','Search games or providers...','M6 6h12a4 4 0 0 1 4 4v4a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4v-4a4 4 0 0 1 4-4z'],
+ ['payments','Payments & Compliance','Purchases, payouts & risk','Search methods or alerts...','M12 3L4 6.5V12c0 4.8 3.4 8.2 8 9 4.6-.8 8-4.2 8-9V6.5z'],
+ ['finance','Finance & Budget','P&L, cash flow & investor returns','Search P&L line items...','M3 17l6-6 4 4 8-8M17 7h4v4']
+],
+CFG={
+ '7d':{lbl:'Dec 23 – Dec 29, 2026',cmp:'vs Previous 7 Days',s:.24,sh:1.4,dt:['Dec 23','Dec 24','Dec 25','Dec 26','Dec 27','Dec 28','Dec 29'],ti:[0,2,4,6]},
+ '30d':{lbl:'Nov 30 – Dec 29, 2026',cmp:'vs Previous 30 Days',s:1,sh:0,dt:['Nov 30','Dec 2','Dec 4','Dec 6','Dec 8','Dec 10','Dec 12','Dec 14','Dec 16','Dec 18','Dec 20','Dec 22','Dec 24','Dec 26','Dec 29'],ti:[0,4,9,14]},
+ '90d':{lbl:'Oct 1 – Dec 29, 2026',cmp:'vs Previous 90 Days',s:2.88,sh:-.9,dt:['Oct 1','Oct 8','Oct 15','Oct 22','Oct 29','Nov 5','Nov 12','Nov 19','Nov 26','Dec 3','Dec 10','Dec 17','Dec 23','Dec 29'],ti:[0,4,9,13]},
+ 'ytd':{lbl:'Jan 1 – Dec 29, 2026',cmp:'vs Previous Year',s:11.4,sh:3.2,dt:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],ti:[0,3,7,11]}
+},
+CH=[
+ {n:'Email',c:'#2563eb',bg:'#eff6ff',l:83565,f:40111,r:2056900,co:501683,v:104000,d:102440,sb:1040,hb:520,o:62900,cl:37490,ag:[2.25,2.90,3.45,3.85,4.10],rt:[52,39,34,30,26,23]},
+ {n:'Paid Search',c:'#7c4dff',bg:'#f3e8ff',l:63903,f:30673,r:1596400,co:443444,v:82000,d:80934,sb:656,hb:410,o:48400,cl:28490,ag:[1.95,2.55,3.05,3.40,3.60],rt:[49,36,31,28,24,21]},
+ {n:'Affiliate',nw:1,c:'#f59e0b',bg:'#fffbeb',l:44240,f:23890,r:1289400,co:299860,v:56000,d:55328,sb:448,hb:224,o:34300,cl:21580,ag:[2.45,3.10,3.70,4.05,4.30],rt:[58,46,41,37,32,29]},
+ {n:'Social Media',c:'#10b981',bg:'#ecfdf5',l:34409,f:16516,r:767500,co:239844,v:46000,d:45310,sb:368,hb:322,o:27050,cl:16270,ag:[1.65,2.20,2.65,2.95,3.20],rt:[44,31,26,22,18,16]},
+ {n:'Display',c:'#0ea5e9',bg:'#f0f9ff',l:19663,f:9230,r:429800,co:130958,v:26000,d:25740,sb:182,hb:78,o:15420,cl:9190,ag:[1.55,2.10,2.55,2.95,3.28],rt:[41,29,24,20,17,14]}
+],
+PUBS=[
+ ['BonusFinder US','Affiliate','RevShare+CPA',16840,9430,112400,512600,'Scaling'],
+ ['AskGamblers Partners','Affiliate','Hybrid',12920,7110,89600,394800,'Active'],
+ ['OddsChecker Media','Affiliate','CPA',9480,4990,67860,268200,'Active'],
+ ['SlotCatalog Deals','Affiliate','CPA',5000,2360,30000,113800,'Testing'],
+ ['VIP Reactivation Flow','Email','Lifecycle',41200,21420,185000,984200,'Scaling'],
+ ['Google Brand Exact','Paid Search','SEM',38400,19200,248000,946800,'Active'],
+ ['Meta Lookalike 1%','Social Media','Paid Social',21800,10460,152400,492100,'Review'],
+ ['Programmatic Retarget','Display','RTB',12450,5920,82500,274600,'Active']
+],
+COHORTS=[
+ ['Aug 2026',214500,[100,42.1,33.4,28.8,25.1],212.4],
+ ['Sep 2026',221800,[100,43.8,34.9,29.7,null],196.8],
+ ['Oct 2026',229400,[100,44.5,36.1,null,null],174.2],
+ ['Nov 2026',238900,[100,46.2,null,null,null],141.6],
+ ['Dec 2026',245780,[100,null,null,null,null],84.5]
+],
+PROMOS=[
+ ['Affiliate Exclusive 150%','Affiliate',44240,23890,82400,342000,'Scaling'],
+ ['Welcome First Deposit 100%','Welcome',68500,28770,98200,368400,'Active'],
+ ['Weekend Free Spins Drop','Free Spins',52400,18340,48600,174200,'Active'],
+ ['VIP Weekly Cashback','Cashback',12400,8180,54200,218600,'Scaling'],
+ ['High-Roller Reload 50%','Reload',6800,3540,34800,112400,'Active'],
+ ['Dormant Win-Back $20','Win-Back',19200,5700,21800,54400,'Review']
+],
+STATES=[
+ ['Texas','TX','Eligible',43120,22077,1128000,368800,32.7,278500],
+ ['Florida','FL','Eligible',40290,19903,1034000,331900,32.1,263800],
+ ['New York','NY','Eligible',25410,12222,658000,209200,31.8,180800],
+ ['California','CA','Eligible',23140,10830,518000,161100,31.1,153300],
+ ['Illinois','IL','Eligible',16290,7754,374000,118900,31.8,106200],
+ ['Pennsylvania','PA','Eligible',14920,7162,356000,113200,31.8,96400],
+ ['New Jersey','NJ','Eligible',13840,6920,342000,110800,32.4,89200],
+ ['Ohio','OH','Eligible',11480,5510,264000,82600,31.3,71400],
+ ['Michigan','MI','Pending',4210,1810,78000,24200,31.0,28500],
+ ['Washington','WA','Restricted',0,0,0,0,0,0]
+],
+GAMES=[
+ ['Fortune Coins','Pragmatic Play','Slots','#3b82f6','FC',145480,26340,12480000,512000,95.90,96.00,4.21],
+ ['Mega Crown','Pragmatic Play','Slots','#f59e0b','MC',108230,21760,9240000,384000,95.84,95.90,3.84],
+ ['Lightning Roulette','Evolution','Live Table','#0c2340','LR',88420,17940,7820000,296000,96.21,96.30,3.68],
+ ['Royal Slots','NetEnt','Slots','#8b5cf6','RS',84440,16320,6180000,248000,95.99,96.05,3.45],
+ ['Diamond Spin',"Play'n GO",'Slots','#06b6d4','DS',71150,13280,4920000,198000,95.98,96.00,3.12],
+ ['Pirate Treasure','Hacksaw Gaming','Crash','#10b981','PT',64260,11920,3640000,162000,95.55,95.80,2.94],
+ ['Sweet Jackpot','NetEnt','Jackpot','#ec4899','SJ',62520,10840,2480000,96000,96.13,96.00,2.75],
+ ['Book of Gold',"Play'n GO",'Slots','#d97706','BG',60000,9850,1440000,64000,95.56,95.75,2.62]
+],
+PAY=[
+ ['Visa / Mastercard',2763000,45,93.4,'T+1 day',2.9,.56,'Medium','#2563eb'],
+ ['ACH / Instant Bank',1596400,26,96.8,'T+2 days',1.1,.24,'Low','#10b981'],
+ ['Apple / Google Pay',921000,15,97.6,'T+1 day',2.6,.19,'Low','#7c4dff'],
+ ['PayPal / E-Wallet',614000,10,95.2,'Instant',2.4,.41,'Low','#0ea5e9'],
+ ['Prepaid / Voucher',245600,4,91.2,'T+3 days',3.4,.68,'Medium','#f59e0b']
+],
+ALERTS=[
+ ['KYC Verification Queue',142,84200,'96% On-Time','Compliance Ops','Medium'],
+ ['Large Withdrawals (>$2.5K)',38,196400,'92% On-Time','Payments Team','High'],
+ ['High-Velocity Deposits',24,62800,'100% On-Time','Fraud Desk','High'],
+ ['AML Threshold Checks',16,118500,'100% On-Time','AML Officer','Critical'],
+ ['Multi-Account / Device',47,29400,'94% On-Time','Fraud Desk','Medium'],
+ ['Chargeback Disputes',19,25800,'89% On-Time','Billing Ops','Low']
+],
+PNL=[
+ ['Purchase Revenue',6140000,6000000,0,1,0],['Less: Player Redemptions',-4180000,-4250000,1,0,0],
+ ['Gross Gaming Revenue (GGR)',1960000,1750000,0,1,1],['Less: Bonuses & Promotions',-340000,-350000,1,0,0],
+ ['Net Gaming Revenue (NGR)',1620000,1400000,0,1,0],['Less: Payment Processing Fees',-164000,-160000,1,0,0],
+ ['Contribution Before Marketing',1456000,1240000,0,1,0],['Less: Marketing & Affiliates*',-680000,-660000,1,0,0],
+ ['Less: Platform, Payroll & G&A',-258000,-250000,1,0,0],['EBITDA',518000,330000,0,1,1]
+],
+CF=[
+ ['Aug 2026',5120000,-3540000,-590000,-242000,748000,6784000],
+ ['Sep 2026',5380000,-3690000,-615000,-245000,830000,7614000],
+ ['Oct 2026',5640000,-3860000,-640000,-248000,892000,8506000],
+ ['Nov 2026',5910000,-4020000,-665000,-252000,973000,9479000],
+ ['Dec 2026',6140000,-4180000,-680000,-258000,1022000,10501000]
+],
+WV={
+ su:[.64,.72,.69,.85,.92,.88,1.05,1.24,1.02,.98,1.15,1.08,1.32,1.19,1.04],
+ ft:[.78,.84,.71,.90,.82,1.08,.96,1.12,.98,1.16,1.22,1.01,1.18,1.34,1.09],
+ rv:[.58,.76,.72,.88,.95,.81,1.12,1.04,1.20,1.06,1.18,1.30,1.14,1.42,1.12],
+ rd:[.72,.88,.69,1.05,.96,1.24,.91,1.18,.86,1.02,1.14,.95,1.31,.98,1.05],
+ hr:[1.18,1.06,.98,.92,.97,.89,1.04,1.12,.95,.86,.93,1.01,.88,.94,.84],
+ af:[.88,.94,1.02,.96,1.11,1.05,.92,.99,1.08,1.02,1.14,.97,1.06,1.01,1.09],
+ ro:[.84,.91,.95,.92,1.01,.98,1.04,1.08,1.02,1.06,1.11,1.05,1.14,1.09,1.16],
+ rp:[.66,.74,.82,.78,.91,.86,1.04,.99,1.12,1.08,1.16,1.02,1.24,1.15,1.29]
+};
+
+let view='overview',rng='30d',tTab='roi',dnM='rev',trM='daily',q='',srt={k:'r',d:'desc'},charts=[];
+const clr=()=>{charts.forEach(c=>c.destroy());charts=[]},
+fI=n=>Math.round(n).toLocaleString('en-US'),
+fP=(n,d=1)=>n.toFixed(d)+'%',
+fM=(n,c=1)=>{const s=n<0?'-':'',a=Math.abs(n);if(!c)return s+'$'+a.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});return a>=1e6?s+'$'+(a/1e6).toFixed(2)+'M':a>=1e3?s+'$'+(a/1e3).toFixed(1)+'K':s+'$'+Math.round(a)},
+fC=n=>n>=1e6?(n/1e6).toFixed(2)+'M':n>=1e3?(n/1e3).toFixed(1)+'K':''+Math.round(n),
+dlt=v=>`<span class="${v>=0?'text-emerald-600':'text-rose-600'} text-[11px] font-semibold inline-flex items-center gap-0.5 tabular-nums">${v>=0?'▲':'▼'} ${Math.abs(v).toFixed(1)}%</span>`,
+pill=s=>{const m={Scaling:'emerald',Active:'blue',Eligible:'emerald',Low:'emerald',Testing:'indigo',Pending:'amber',Review:'amber',Medium:'amber',High:'orange',Restricted:'rose',Critical:'rose'}[s]||'slate';return `<span class="px-2 py-0.5 rounded-full text-[10.5px] font-semibold border bg-${m}-50 text-${m}-700 border-${m}-200">${s}</span>`},
+kpi=(l,v,d,sub='',cls='text-[#0c2340]')=>`<div class="card p-4 flex flex-col justify-between"><div class="flex justify-between gap-2"><span class="text-[10.5px] font-bold uppercase tracking-wider text-[#64748b]">${l}</span>${d!==null?dlt(d):''}</div><div class="mt-2"><span class="block text-[21px] font-extrabold ${cls} tabular-nums leading-none">${v}</span>${sub?`<span class="block text-[11px] text-[#64748b] mt-1">${sub}</span>`:''}</div></div>`,
+tbl=(h,b,f='')=>`<div class="overflow-x-auto scb rounded-lg border border-[#e4e9f2]"><table class="w-full text-left border-collapse tx text-[12px]"><thead><tr>${h}</tr></thead><tbody class="bg-white text-[#1e293b]">${b}</tbody>${f?`<tfoot>${f}</tfoot>`:''}</table></div>`,
+mkC=(id,cfg)=>charts.push(new Chart($(id).getContext('2d'),cfg)),
+chip=(c,t)=>{const el=$('fChip');if(q.trim()){el.classList.remove('hidden');el.textContent=`Filtered: "${q.trim()}" · ${c}/${t}`}else el.classList.add('hidden')};
+
+const getCh=()=>{const s=CFG[rng].s;return CH.map(c=>({...c,l:Math.round(c.l*s),f:Math.round(c.f*s),r:Math.round(c.r*s),co:Math.round(c.co*s),v:Math.round(c.v*s),d:Math.round(c.d*s),sb:Math.round(c.sb*s),hb:Math.round(c.hb*s),o:Math.round(c.o*s),cl:Math.round(c.cl*s)}))};
+const getSum=()=>{const s=CFG[rng].s,sh=CFG[rng].sh,su=Math.round(245780*s),ft=Math.round(120420*s),rp=Math.round(54190*s),ac=Math.round(42810*s),pr=Math.round(6140000*s),rr=Math.round(4160000*s),rd=Math.round(4180000*s),gr=pr-rd,nr=Math.round(1620000*s),co=Math.round(1615789*s),bn=Math.round(340000*s),eb=Math.round(518000*s);return{s,su,ft,rp,ac,pr,rr,rd,gr,nr,co,bn,eb,hr:gr/pr*100,roi:pr/co,af:(pr-rr)/ft,apf:pr/ft,apr:rr/rp,tg:{su:240000*s,ft:125000*s,pr:6e6*s,rd:4.25e6*s,gr:1.75e6*s,hr:29.2,roi:3.5},dl:{su:12.5+sh*.6,ft:10.8+sh*.5,pr:14.2+sh*.7,rd:-3.8+sh*.2,gr:22.4+sh*.8,hr:-1.6+sh*.15,roi:18.2+sh*.4,rr:16.8+sh*.5,af:6.4+sh*.2,ar:9.2+sh*.25,apf:5.1+sh*.2,apr:8.7+sh*.3,nr:19.5+sh*.6,rp:15.1+sh*.5}}};
+
+function series(w,tot,rate,len){
+  const sp=Array.from({length:len},(_,i)=>{const p=i/(len-1)*(w.length-1),lo=Math.floor(p),hi=Math.min(w.length-1,Math.ceil(p));return w[lo]*(1-p+lo)+w[hi]*(p-lo)});
+  const base=rate?sp.map(x=>x/(sp.reduce((a,b)=>a+b)/len)*tot):sp.map(x=>x/sp.reduce((a,b)=>a+b)*tot);
+  if(trM==='daily')return base;
+  if(trM==='ma7')return base.map((_,i)=>{const sl=base.slice(Math.max(0,i-(rate?2:3)),i+1);return sl.reduce((a,b)=>a+b)/sl.length});
+  let a=0;return rate?base.map((_,i)=>{const sl=base.slice(0,i+1);return sl.reduce((x,y)=>x+y)/sl.length}):base.map(x=>a+=x);
+}
+
+function chTable(ch){
+  const qr=q.trim().toLowerCase(),fl=ch.filter(c=>c.n.toLowerCase().includes(qr)),totL=ch.reduce((a,c)=>a+c.l,0);
+  const rows=fl.map(c=>({...c,pl:c.l/totL*100,fc:c.f/c.l*100,cpa:c.co/c.f,roi:c.r/c.co,dp:c.d/c.v*100,sp:c.sb/c.v*100,hp:c.hb/c.v*100,op:c.o/c.d*100,cp:c.cl/c.d*100}))
+    .sort((a,b)=>typeof a[srt.k]==='string'?(srt.d==='asc'?a[srt.k].localeCompare(b[srt.k]):b[srt.k].localeCompare(a[srt.k])):(srt.d==='asc'?a[srt.k]-b[srt.k]:b[srt.k]-a[srt.k]));
+  const si=k=>srt.k!==k?' <span class="text-[#cbd5e1]">↕</span>':` <span class="text-[#2563eb]">${srt.d==='asc'?'↑':'↓'}</span>`;
+  const sumk=k=>rows.reduce((a,c)=>a+c[k],0);
+  if(tTab==='roi'){
+    const h=`<th data-s="n" class="sort py-2.5 px-3">Source${si('n')}</th><th data-s="l" class="sort py-2.5 px-3 text-right">Sign Ups${si('l')}</th><th data-s="pl" class="sort py-2.5 px-3 text-right">% Tot${si('pl')}</th><th data-s="f" class="sort py-2.5 px-3 text-right">FTDs${si('f')}</th><th data-s="fc" class="sort py-2.5 px-3 text-right">FTD %${si('fc')}</th><th data-s="r" class="sort py-2.5 px-3 text-right">Revenue${si('r')}</th><th data-s="cpa" class="sort py-2.5 px-3 text-right">CPA${si('cpa')}</th><th data-s="roi" class="sort py-2.5 px-3 text-right">ROI${si('roi')}</th>`;
+    const b=rows.length?rows.map(c=>`<tr class="hover:bg-[#f6f9ff] ${c.nw?'bg-amber-50/40':''}"><td class="py-2.5 px-3 font-semibold text-[#0c2340]"><span class="inline-block w-2.5 h-2.5 rounded-full mr-2" style="background:${c.c}"></span>${c.n}</td><td class="py-2.5 px-3 text-right tabular-nums">${fI(c.l)}</td><td class="py-2.5 px-3 text-right tabular-nums">${fP(c.pl)}</td><td class="py-2.5 px-3 text-right tabular-nums">${fI(c.f)}</td><td class="py-2.5 px-3 text-right tabular-nums">${fP(c.fc)}</td><td class="py-2.5 px-3 text-right tabular-nums font-semibold">${fM(c.r)}</td><td class="py-2.5 px-3 text-right tabular-nums">${fM(c.cpa,0)}</td><td class="py-2.5 px-3 text-right tabular-nums"><span class="px-2 py-0.5 rounded text-[11px] font-bold ${c.roi>=4?'bg-emerald-50 text-emerald-700':'bg-blue-50 text-blue-700'}">${c.roi.toFixed(2)}x</span></td></tr>`).join(''):`<tr><td colspan="8" class="py-6 text-center text-[#64748b]">No matches</td></tr>`;
+    const f=rows.length?`<tr><td class="py-2.5 px-3">${qr?'Filtered ':' '}Total</td><td class="py-2.5 px-3 text-right tabular-nums">${fI(sumk('l'))}</td><td class="py-2.5 px-3 text-right tabular-nums">${fP(sumk('l')/totL*100)}</td><td class="py-2.5 px-3 text-right tabular-nums">${fI(sumk('f'))}</td><td class="py-2.5 px-3 text-right tabular-nums">${fP(sumk('f')/sumk('l')*100)}</td><td class="py-2.5 px-3 text-right tabular-nums">${fM(sumk('r'))}</td><td class="py-2.5 px-3 text-right tabular-nums">${fM(sumk('co')/sumk('f'),0)}</td><td class="py-2.5 px-3 text-right tabular-nums">${(sumk('r')/sumk('co')).toFixed(2)}x</td></tr>`:'';
+    return{n:fl.length,html:tbl(h,b,f)};
+  }
+  const h=`<th data-s="n" class="sort py-2.5 px-3">Channel${si('n')}</th><th data-s="l" class="sort py-2.5 px-3 text-right">Leads${si('l')}</th><th data-s="v" class="sort py-2.5 px-3 text-right">Volume${si('v')}</th><th data-s="d" class="sort py-2.5 px-3 text-right">Delivered${si('d')}</th><th data-s="sb" class="sort py-2.5 px-3 text-right">Soft B.${si('sb')}</th><th data-s="hb" class="sort py-2.5 px-3 text-right">Hard B.${si('hb')}</th><th data-s="o" class="sort py-2.5 px-3 text-right">Opened${si('o')}</th><th data-s="cl" class="sort py-2.5 px-3 text-right">Clicks${si('cl')}</th>`;
+  const b=rows.length?rows.map(c=>`<tr class="hover:bg-[#f6f9ff] ${c.nw?'bg-amber-50/40':''}"><td class="py-2.5 px-3 font-semibold text-[#0c2340]"><span class="inline-block w-2.5 h-2.5 rounded-full mr-2" style="background:${c.c}"></span>${c.n}</td><td class="py-2.5 px-3 text-right tabular-nums">${fI(c.l)}</td><td class="py-2.5 px-3 text-right tabular-nums">${fI(c.v)}</td><td class="py-2.5 px-3 text-right tabular-nums">${fI(c.d)} (${fP(c.dp)})</td><td class="py-2.5 px-3 text-right tabular-nums">${fI(c.sb)} (${fP(c.sp)})</td><td class="py-2.5 px-3 text-right tabular-nums">${fI(c.hb)} (${fP(c.hp)})</td><td class="py-2.5 px-3 text-right tabular-nums">${fI(c.o)} (${fP(c.op)})</td><td class="py-2.5 px-3 text-right tabular-nums">${fI(c.cl)} (${fP(c.cp)})</td></tr>`).join(''):`<tr><td colspan="8" class="py-6 text-center text-[#64748b]">No matches</td></tr>`;
+  const f=rows.length?`<tr><td class="py-2.5 px-3">${qr?'Filtered ':''}Total</td><td class="py-2.5 px-3 text-right tabular-nums">${fI(sumk('l'))}</td><td class="py-2.5 px-3 text-right tabular-nums">${fI(sumk('v'))}</td><td class="py-2.5 px-3 text-right tabular-nums">${fI(sumk('d'))} (${fP(sumk('d')/sumk('v')*100)})</td><td class="py-2.5 px-3 text-right tabular-nums">${fI(sumk('sb'))} (${fP(sumk('sb')/sumk('v')*100)})</td><td class="py-2.5 px-3 text-right tabular-nums">${fI(sumk('hb'))} (${fP(sumk('hb')/sumk('v')*100)})</td><td class="py-2.5 px-3 text-right tabular-nums">${fI(sumk('o'))} (${fP(sumk('o')/sumk('d')*100)})</td><td class="py-2.5 px-3 text-right tabular-nums">${fI(sumk('cl'))} (${fP(sumk('cl')/sumk('d')*100)})</td></tr>`:'';
+  return{n:fl.length,html:tbl(h,b,f)};
+}
+const tabSw=()=>`<div class="inline-flex bg-[#f1f5fb] p-0.5 rounded-lg border border-[#e4e9f2]">${[['roi','Performance & ROI'],['delivery','Delivery & Funnel']].map(([k,l])=>`<button data-tab="${k}" class="ttab px-2.5 py-1 rounded-md text-[11px] font-semibold ${tTab===k?'bg-[#0c2340] text-white':'text-[#475569]'}">${l}</button>`).join('')}</div>`;
+const ccCls=v=>v>=3.8?'bg-emerald-50 text-emerald-700':v>=2.8?'bg-blue-50 text-blue-700':'bg-slate-100 text-slate-700';
+
+const VIEWS={
+overview(R){
+  const m=getSum(),ch=getCh(),cf=CFG[rng],ct=chTable(ch),isR=dnM==='rev',dv=ch.map(c=>isR?c.r:c.l),dt=dv.reduce((a,b)=>a+b,0);
+  chip(ct.n,ch.length);
+  const ks=[
+   ['sp0','Sign Ups',fI(m.su),m.dl.su,'#0284c7',WV.su,m.su/m.tg.su*100,fC(m.tg.su)],
+   ['sp1','FTD Count',fI(m.ft),m.dl.ft,'#0d9488',WV.ft,m.ft/m.tg.ft*100,fC(m.tg.ft)],
+   ['sp2','Purchase Rev.',fM(m.pr),m.dl.pr,'#2563eb',WV.rv,m.pr/m.tg.pr*100,fM(m.tg.pr)],
+   ['sp3','Redeems',fM(m.rd),m.dl.rd,'#0284c7',WV.rd,m.tg.rd/m.rd*100,fM(m.tg.rd)],
+   ['sp4','Gross Revenue',fM(m.gr),m.dl.gr,'#059669',WV.rv,m.gr/m.tg.gr*100,fM(m.tg.gr),'text-emerald-700'],
+   ['sp5','Hold Rate %',fP(m.hr,2),m.dl.hr,'#e11d48',WV.hr,m.hr/m.tg.hr*100,fP(m.tg.hr)],
+   ['sp6','ROI (ROAS)',m.roi.toFixed(1)+'x',m.dl.roi,'#0c2340',WV.ro,m.roi/m.tg.roi*100,m.tg.roi.toFixed(1)+'x']
+  ];
+  const fn=[
+   ['Sign Ups',fI(m.su),'—','100%','polygon(0 0,100% 0,91% 100%,9% 100%)','#dbeafe','#1d4ed8',fP(m.ft/m.su*100),'U'],
+   ['First Time Depositors',fI(m.ft),fP(m.ft/m.su*100),'84%','polygon(0 0,100% 0,89% 100%,11% 100%)','#d1fae5','#047857',fP(m.rp/m.ft*100),'F'],
+   ['Repeat Purchasers',fI(m.rp),fP(m.rp/m.ft*100),'68%','polygon(0 0,100% 0,87% 100%,13% 100%)','#fef3c7','#b45309',fP(m.ac/m.rp*100),'R'],
+   ['Active Players (30d)',fI(m.ac),fP(m.ac/m.rp*100),'54%','polygon(0 0,100% 0,84% 100%,16% 100%)','#e0e7ff','#4338ca','','A'],
+   ['Purchase Revenue',fM(m.pr),'—','42%','none','#dbeafe','#1d4ed8','','$']
+  ];
+  const ro=[['Purchase Rev.',fM(m.pr),m.dl.pr,'#eff6ff','#2563eb'],['Repeat Rev.',fM(m.rr),m.dl.rr,'#ecfdf5','#059669'],['Avg. FTD',fM(m.af,0),m.dl.af,'#eef2ff','#4f46e5'],['Avg. Repeat',fM(48.6,0),m.dl.ar,'#fff7ed','#ea580c'],['ARPPU (FTD)',fM(m.apf,0),m.dl.apf,'#f0fdfa','#0d9488'],['ARPPU (Rep.)',fM(m.apr,0),m.dl.apr,'#f0f9ff','#0284c7'],['Hold Rate %',fP(m.hr,2),m.dl.hr,'#fff1f2','#e11d48'],['Gross Rev. (GGR)',fM(m.gr),m.dl.gr,'#ecfdf5','#16a34a'],['Net Rev. (NGR)',fM(m.nr),m.dl.nr,'#f0fdf4','#15803d']];
+  R.innerHTML=`
+  <section class="grid grid-cols-2 sm:grid-cols-4 xl:grid-cols-7 gap-3">${ks.map(([id,l,v,d,c,w,tp,tl,vc])=>`<div class="card px-3 pt-3 pb-2 flex flex-col justify-between"><div class="text-center"><span class="block text-[9.5px] font-bold uppercase text-[#475569]">${l}</span><span class="block text-[20px] font-extrabold ${vc||'text-[#0c2340]'} tabular-nums mt-0.5 leading-none">${v}</span><div class="mt-0.5">${dlt(d)}</div></div><div class="h-[26px] mt-1"><canvas id="${id}"></canvas></div><div class="mt-1 pt-1.5 border-t border-[#f1f5f9]"><div class="flex justify-between text-[9.5px] font-semibold mb-1"><span class="text-[#64748b]">Tgt: ${tl}</span><span class="${tp>=100?'text-emerald-600':'text-amber-600'}">${Math.round(tp)}%</span></div><div class="h-1.5 rounded-full bg-[#eef2f7] overflow-hidden"><div class="h-full ${tp>=100?'bg-emerald-500':'bg-amber-400'}" style="width:${Math.min(100,tp)}%"></div></div></div></div>`).join('')}</section>
+  <section class="grid grid-cols-1 xl:grid-cols-12 gap-4">
+    <div class="xl:col-span-5 card p-5 flex flex-col"><div class="grid grid-cols-12 mb-3 text-[11px] font-bold uppercase text-[#64748b]"><span class="col-span-7 text-[13px] text-[#0c2340]">Conversion Funnel</span><span class="col-span-2 text-right">Count</span><span class="col-span-3 text-right">Conv.</span></div><div class="space-y-1 my-auto">${fn.map((x,i)=>`<div class="grid grid-cols-12 items-center gap-2"><div class="col-span-7 flex items-center gap-2.5"><div class="w-[96px] shrink-0"><div class="fs h-8 font-extrabold text-[11px] ${x[8]==='$'?'rounded-xl':''}" style="width:${x[3]};background:${x[5]};color:${x[6]};clip-path:${x[4]}">${x[8]}</div></div><span class="text-[12px] font-semibold text-[#1e293b]">${x[0]}</span></div><span class="col-span-2 text-right text-[12px] font-bold tabular-nums">${x[1]}</span><span class="col-span-3 text-right text-[11.5px] font-semibold text-[#475569] tabular-nums">${x[2]}</span></div>${i<4?`<div class="grid grid-cols-12"><div class="col-span-7 flex items-center gap-2.5"><span class="w-[96px] text-center text-[#64748b] text-[10px]">↓</span>${x[7]?`<span class="text-[10px] font-bold bg-[#f1f5fb] px-1.5 rounded">${x[7]}</span>`:''}</div></div>`:''}`).join('')}</div></div>
+    <div class="xl:col-span-7 card p-5 flex flex-col"><div class="flex justify-between mb-3"><h2 class="text-[13px] font-bold uppercase text-[#0c2340]">Revenue Overview</h2><button data-j="finance" class="text-[11.5px] font-semibold text-[#2563eb] hover:underline">Open Finance →</button></div><div class="grid grid-cols-2 lg:grid-cols-3 gap-3 my-auto">${ro.map(([t,v,d,bg,c])=>`<div class="flex items-start gap-2.5 p-2 rounded-xl hover:bg-[#f8fafd]"><div class="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 font-bold text-[12px]" style="background:${bg};color:${c}">$</div><div><span class="block text-[9.5px] font-bold uppercase text-[#64748b]">${t}</span><span class="block text-[17px] font-extrabold text-[#0c2340] tabular-nums leading-tight">${v}</span>${dlt(d)}</div></div>`).join('')}</div></div>
+  </section>
+  <section class="grid grid-cols-1 xl:grid-cols-12 gap-4">
+    <div class="xl:col-span-8 card p-5 min-w-0"><div class="flex flex-wrap items-center justify-between gap-2 mb-3"><div><h2 class="text-[13px] font-bold uppercase text-[#0c2340]">Acquisition Performance by Source</h2><p class="text-[11px] text-[#64748b]">Incl. Email, Paid Search, <strong class="text-amber-700">Affiliate</strong>, Social Media &amp; Display</p></div><div class="flex items-center gap-2">${tabSw()}<button data-j="acquisition" class="hidden sm:inline text-[11.5px] font-semibold text-[#2563eb] hover:underline">Full →</button></div></div>${ct.html}</div>
+    <div class="xl:col-span-4 card p-5 flex flex-col"><div class="flex justify-between items-center mb-2"><h2 class="text-[13px] font-bold uppercase text-[#0c2340]">${isR?'Revenue':'Leads'} by Source</h2><div class="inline-flex bg-[#f1f5fb] p-0.5 rounded-md border border-[#e4e9f2]"><button data-dn="rev" class="dnt px-2 py-0.5 rounded text-[11px] font-semibold ${isR?'bg-[#0c2340] text-white':'text-[#475569]'}">Rev</button><button data-dn="leads" class="dnt px-2 py-0.5 rounded text-[11px] font-semibold ${!isR?'bg-[#0c2340] text-white':'text-[#475569]'}">Leads</button></div></div><div class="flex flex-col sm:flex-row items-center gap-4 my-auto py-2"><div class="relative w-[160px] h-[160px] shrink-0"><canvas id="ovDn"></canvas><div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none"><span class="text-[18px] font-extrabold text-[#0c2340] tabular-nums">${isR?fM(dt):fC(dt)}</span><span class="text-[10px] text-[#64748b]">Total</span></div></div><ul class="w-full space-y-2 text-[11.5px]">${ch.map((c,i)=>`<li class="flex justify-between gap-2"><span class="flex items-center gap-1.5 font-semibold"><span class="w-2.5 h-2.5 rounded-sm" style="background:${c.c}"></span>${c.n}</span><span class="tabular-nums"><strong>${isR?fM(dv[i]):fC(dv[i])}</strong> <span class="text-[#64748b]">(${fP(dv[i]/dt*100)})</span></span></li>`).join('')}</ul></div></div>
+  </section>
+  <section class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+    <div class="card p-4"><div class="flex justify-between mb-2"><h3 class="text-[12px] font-bold uppercase text-[#0c2340]">Top Games (GGR / RTP)</h3><button data-j="games" class="text-[11px] font-semibold text-[#2563eb] hover:underline">Open →</button></div><table class="w-full text-[11.5px] tx"><thead><tr><th class="py-1.5 bg-transparent">Game</th><th class="py-1.5 bg-transparent text-right">GGR</th><th class="py-1.5 bg-transparent text-right">RTP</th><th class="py-1.5 bg-transparent text-right">ROI</th></tr></thead><tbody>${GAMES.slice(0,5).map(g=>`<tr><td class="py-1.5 font-semibold">${g[0]}</td><td class="py-1.5 text-right tabular-nums">${fM(g[8]*m.s)}</td><td class="py-1.5 text-right tabular-nums">${g[9].toFixed(2)}%</td><td class="py-1.5 text-right font-bold text-emerald-600">${g[11].toFixed(2)}x</td></tr>`).join('')}</tbody></table></div>
+    <div class="card p-4"><div class="flex justify-between mb-2"><h3 class="text-[12px] font-bold uppercase text-[#0c2340]">Sources Aging (Cohort ROI)</h3><button data-j="players" class="text-[11px] font-semibold text-[#2563eb] hover:underline">Open →</button></div><table class="w-full text-[11.5px] tx"><thead><tr><th class="py-1.5 bg-transparent">Source</th><th class="py-1.5 bg-transparent text-center">M1</th><th class="py-1.5 bg-transparent text-center">M3</th><th class="py-1.5 bg-transparent text-center">LTV</th></tr></thead><tbody>${ch.map(c=>`<tr><td class="py-1.5 font-semibold"><span class="inline-block w-2 h-2 rounded-full mr-1.5" style="background:${c.c}"></span>${c.n}</td>${[0,2,4].map(i=>`<td class="py-1.5 text-center"><span class="cc text-[10.5px] ${ccCls(c.ag[i])}">${c.ag[i].toFixed(2)}x</span></td>`).join('')}</tr>`).join('')}</tbody></table></div>
+    <div class="card p-4"><div class="flex justify-between mb-2"><h3 class="text-[12px] font-bold uppercase text-[#0c2340]">Top States</h3><button data-j="states" class="text-[11px] font-semibold text-[#2563eb] hover:underline">Open →</button></div><table class="w-full text-[11.5px] tx"><thead><tr><th class="py-1.5 bg-transparent">State</th><th class="py-1.5 bg-transparent text-right">Sign Ups</th><th class="py-1.5 bg-transparent text-right">Revenue</th><th class="py-1.5 bg-transparent text-right">ROI</th></tr></thead><tbody>${STATES.slice(0,5).map(s=>`<tr><td class="py-1.5 font-semibold">${s[0]}</td><td class="py-1.5 text-right tabular-nums">${fI(s[3]*m.s)}</td><td class="py-1.5 text-right tabular-nums">${fM(s[5]*m.s)}</td><td class="py-1.5 text-right font-bold text-emerald-600">${(s[5]/s[8]).toFixed(2)}x</td></tr>`).join('')}</tbody></table></div>
+  </section>
+  <section class="space-y-2.5"><div class="flex justify-between items-center"><h2 class="text-[13px] font-bold uppercase text-[#0c2340]">Performance Trends</h2><div class="inline-flex bg-white p-1 rounded-lg border border-[#dce3ef]">${[['daily','Daily'],['ma7','7-Day MA'],['mtd','MTD']].map(([k,l])=>`<button data-tr="${k}" class="trt px-2.5 py-1 rounded-md text-[11px] font-semibold ${trM===k?'bg-[#0c2340] text-white':'text-[#475569]'}">${l}</button>`).join('')}</div></div><div id="trG" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div></section>`;
+  ks.forEach(([id,,,,c,w])=>mkC(id,{type:'line',data:{labels:w.map((_,i)=>i),datasets:[{data:w,borderColor:c,backgroundColor:c+'22',borderWidth:1.6,fill:true,tension:.25,pointRadius:0}]},options:{responsive:true,maintainAspectRatio:false,animation:false,plugins:{legend:{display:false},tooltip:{enabled:false}},scales:{x:{display:false},y:{display:false}}}}));
+  mkC('ovDn',{type:'doughnut',data:{labels:ch.map(c=>c.n),datasets:[{data:dv,backgroundColor:ch.map(c=>c.c),borderWidth:2,borderColor:'#fff'}]},options:{cutout:'62%',plugins:{legend:{display:false}}}});
+  const trs=[['tr0','Sign Ups',fI(m.su),m.dl.su,'#7c3aed',WV.su,m.su,0,fC],['tr1','FTD Count',fI(m.ft),m.dl.ft,'#10b981',WV.ft,m.ft,0,fC],['tr2','Purchase Rev.',fM(m.pr),m.dl.pr,'#2563eb',WV.rv,m.pr,0,fM],['tr3','Redeems',fM(m.rd),m.dl.rd,'#ef4444',WV.rd,m.rd,0,fM],['tr4','Hold Rate %',fP(m.hr,2),m.dl.hr,'#f59e0b',WV.hr,m.hr,1,v=>v.toFixed(0)+'%'],['tr5','Avg. FTD',fM(m.af,0),m.dl.af,'#06b6d4',WV.af,m.af,1,v=>'$'+v.toFixed(0)],['tr6','ROI (ROAS)',m.roi.toFixed(1)+'x',m.dl.roi,'#0c2340',WV.ro,m.roi,1,v=>v.toFixed(1)+'x'],['tr7','Repeat Purch.',fI(m.rp),m.dl.rp,'#ec4899',WV.rp,m.rp,0,fC]];
+  $('trG').innerHTML=trs.map(([id,t,hl,d])=>`<div class="card p-3.5"><div class="flex justify-between mb-1"><div><span class="block text-[11px] font-semibold text-[#475569]">${t}</span><span class="block text-[17px] font-extrabold tabular-nums">${hl}</span></div>${dlt(d)}</div><div class="h-[104px]"><canvas id="${id}"></canvas></div></div>`).join('');
+  trs.forEach(([id,t,, ,c,w,tot,rt,fn])=>mkC(id,{type:'line',data:{labels:cf.dt,datasets:[{data:series(w,tot,rt,cf.dt.length),borderColor:c,backgroundColor:c+'20',borderWidth:1.8,fill:true,tension:trM==='ma7'?.35:.15,pointRadius:0,pointHoverRadius:3}]},options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},plugins:{legend:{display:false},tooltip:{callbacks:{label:x=>` ${t}: ${fn(x.parsed.y)}`}}},scales:{x:{grid:{display:false},ticks:{autoSkip:false,maxRotation:0,font:{size:9.5},callback:(_,i)=>cf.ti.includes(i)?cf.dt[i]:''}},y:{beginAtZero:!rt,grid:{color:'#f1f5f9'},ticks:{maxTicksLimit:4,font:{size:9.5},callback:fn}}}}}));
+},
+
+acquisition(R){
+  const m=getSum(),ch=getCh(),ct=chTable(ch),qr=q.trim().toLowerCase();
+  const pb=PUBS.map(p=>[p[0],p[1],p[2],Math.round(p[3]*m.s),Math.round(p[4]*m.s),Math.round(p[5]*m.s),Math.round(p[6]*m.s),p[7]]).filter(p=>p[0].toLowerCase().includes(qr)||p[1].toLowerCase().includes(qr));
+  chip(pb.length,PUBS.length);
+  R.innerHTML=`
+  <section class="grid grid-cols-2 lg:grid-cols-5 gap-3">${kpi('Marketing Spend',fM(m.co),8.4,'All 5 channels')+kpi('Total Sign Ups',fI(m.su),m.dl.su,'CPL: '+fM(m.co/m.su,0))+kpi('FTD Count',fI(m.ft),m.dl.ft,'Conv: '+fP(m.ft/m.su*100))+kpi('Blended CPA',fM(m.co/m.ft,0),-2.4,'Lower is better','text-emerald-700')+kpi('Blended ROI',m.roi.toFixed(2)+'x',m.dl.roi,'Affiliate: 4.30x','text-emerald-700')}</section>
+  <section class="grid grid-cols-1 xl:grid-cols-12 gap-4"><div class="xl:col-span-8 card p-5"><h2 class="text-[13px] font-bold uppercase text-[#0c2340] mb-3">Channel Profitability (Revenue vs Spend)</h2><div class="h-[240px]"><canvas id="aqB"></canvas></div></div><div class="xl:col-span-4 card p-5"><h2 class="text-[13px] font-bold uppercase text-[#0c2340] mb-3">FTD Share by Channel</h2><div class="h-[205px]"><canvas id="aqD"></canvas></div></div></section>
+  <section class="card p-5"><div class="flex justify-between items-center mb-3"><h2 class="text-[13px] font-bold uppercase text-[#0c2340]">Channel Breakdown (All 5 Sources)</h2>${tabSw()}</div>${ct.html}</section>
+  <section class="card p-5"><h2 class="text-[13px] font-bold uppercase text-[#0c2340] mb-3">Publishers &amp; Top Campaigns</h2>${tbl('<th class="py-2.5 px-3">Publisher / Campaign</th><th class="py-2.5 px-3">Channel</th><th class="py-2.5 px-3">Model</th><th class="py-2.5 px-3 text-right">Sign Ups</th><th class="py-2.5 px-3 text-right">FTDs</th><th class="py-2.5 px-3 text-right">Spend</th><th class="py-2.5 px-3 text-right">Revenue</th><th class="py-2.5 px-3 text-right">ROI</th><th class="py-2.5 px-3 text-center">Status</th>',pb.map(p=>`<tr class="hover:bg-[#f6f9ff] ${p[1]==='Affiliate'?'bg-amber-50/40':''}"><td class="py-2.5 px-3 font-semibold">${p[0]}</td><td class="py-2.5 px-3">${p[1]}</td><td class="py-2.5 px-3 text-[#64748b]">${p[2]}</td><td class="py-2.5 px-3 text-right tabular-nums">${fI(p[3])}</td><td class="py-2.5 px-3 text-right tabular-nums">${fI(p[4])}</td><td class="py-2.5 px-3 text-right tabular-nums">${fM(p[5])}</td><td class="py-2.5 px-3 text-right tabular-nums font-semibold">${fM(p[6])}</td><td class="py-2.5 px-3 text-right font-bold text-emerald-600">${(p[6]/p[5]).toFixed(2)}x</td><td class="py-2.5 px-3 text-center">${pill(p[7])}</td></tr>`).join('')||'<tr><td colspan="9" class="py-6 text-center text-[#64748b]">No matches</td></tr>')}</section>`;
+  mkC('aqB',{type:'bar',data:{labels:ch.map(c=>c.n),datasets:[{label:'Revenue',data:ch.map(c=>c.r),backgroundColor:ch.map(c=>c.c),borderRadius:6},{label:'Spend',data:ch.map(c=>c.co),backgroundColor:'#cbd5e1',borderRadius:6}]},options:{responsive:true,maintainAspectRatio:false,scales:{y:{ticks:{callback:fM}}}}});
+  mkC('aqD',{type:'doughnut',data:{labels:ch.map(c=>c.n),datasets:[{data:ch.map(c=>c.f),backgroundColor:ch.map(c=>c.c),borderWidth:2,borderColor:'#fff'}]},options:{responsive:true,maintainAspectRatio:false,cutout:'56%',plugins:{legend:{position:'bottom',labels:{boxWidth:9,font:{size:10}}}}}});
+},
+
+players(R){
+  const m=getSum(),ch=getCh(),qr=q.trim().toLowerCase(),fc=ch.filter(c=>c.n.toLowerCase().includes(qr)),fh=COHORTS.filter(c=>c[0].toLowerCase().includes(qr));
+  chip(fc.length,ch.length);
+  const hc=v=>v===null?'text-[#cbd5e1]':v>=45?'bg-emerald-100 text-emerald-800':v>=33?'bg-blue-100 text-blue-800':'bg-slate-100 text-slate-700';
+  R.innerHTML=`
+  <section class="grid grid-cols-2 lg:grid-cols-5 gap-3">${kpi('Active Players',fI(m.ac),9.4,'79.0% of repeat')+kpi('Repeat Rate',fP(m.rp/m.ft*100),4.2,fI(m.rp)+' buyers')+kpi('D30 Retention','31.4%',2.8,'Affiliate: 37.0%','text-emerald-700')+kpi('Avg. 90d LTV','$184.50',7.6,'LTV:CAC = 4.6x')+kpi('Monthly Churn','18.2%',-1.4,'Down from 19.6%','text-emerald-700')}</section>
+  <section class="grid grid-cols-1 xl:grid-cols-12 gap-4"><div class="xl:col-span-8 card p-5"><h2 class="text-[13px] font-bold uppercase text-[#0c2340] mb-3">Retention Curve by Channel (D1–D90)</h2><div class="h-[240px]"><canvas id="rtL"></canvas></div></div><div class="xl:col-span-4 card p-5"><h2 class="text-[13px] font-bold uppercase text-[#0c2340] mb-3">Lifecycle Segments</h2><div class="h-[210px]"><canvas id="lfB"></canvas></div></div></section>
+  <section class="card p-5"><h2 class="text-[13px] font-bold uppercase text-[#0c2340] mb-3">Monthly Cohort Retention Heatmap</h2>${tbl('<th class="py-2.5 px-3">Cohort</th><th class="py-2.5 px-3 text-right">Size</th><th class="py-2.5 px-3 text-center">M0</th><th class="py-2.5 px-3 text-center">M1</th><th class="py-2.5 px-3 text-center">M2</th><th class="py-2.5 px-3 text-center">M3</th><th class="py-2.5 px-3 text-center">M4</th><th class="py-2.5 px-3 text-right">LTV</th>',fh.map(c=>`<tr><td class="py-2.5 px-3 font-semibold">${c[0]}</td><td class="py-2.5 px-3 text-right tabular-nums">${fI(c[1]*(m.s<1?.25:1))}</td>${c[2].map(v=>`<td class="py-2 px-2 text-center"><span class="cc text-[11px] ${hc(v)}">${v===null?'—':v.toFixed(1)+'%'}</span></td>`).join('')}<td class="py-2.5 px-3 text-right font-bold">${fM(c[3],0)}</td></tr>`).join(''))}</section>
+  <section class="card p-5"><h2 class="text-[13px] font-bold uppercase text-[#0c2340] mb-3">Sources Aging — Cumulative LTV ROI</h2>${tbl('<th class="py-2.5 px-3">Source</th><th class="py-2.5 px-3 text-center">M1</th><th class="py-2.5 px-3 text-center">M2</th><th class="py-2.5 px-3 text-center">M3</th><th class="py-2.5 px-3 text-center">90+ d</th><th class="py-2.5 px-3 text-center">LTV</th>',fc.map(c=>`<tr class="${c.nw?'bg-amber-50/40':''}"><td class="py-2.5 px-3 font-semibold"><span class="inline-block w-2.5 h-2.5 rounded-full mr-2" style="background:${c.c}"></span>${c.n}</td>${c.ag.map(v=>`<td class="py-2 px-2 text-center"><span class="cc text-[11px] ${ccCls(v)}">${v.toFixed(2)}x</span></td>`).join('')}</tr>`).join(''))}</section>`;
+  mkC('rtL',{type:'line',data:{labels:['Day 1','Day 7','Day 14','Day 30','Day 60','Day 90'],datasets:ch.map(c=>({label:c.n,data:c.rt,borderColor:c.c,borderWidth:c.nw?2.8:2,tension:.3}))},options:{responsive:true,maintainAspectRatio:false,scales:{y:{beginAtZero:true,max:65,ticks:{callback:v=>v+'%'}}}}});
+  mkC('lfB',{type:'bar',data:{labels:['New','Active','VIP','At Risk','Churned'],datasets:[{data:[38,29,9,13,11],backgroundColor:['#3b82f6','#10b981','#f59e0b','#fb923c','#94a3b8'],borderRadius:6}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{callback:v=>v+'%'}}}}});
+},
+
+promotions(R){
+  const m=getSum(),qr=q.trim().toLowerCase(),pr=PROMOS.map(p=>[p[0],p[1],Math.round(p[2]*m.s),Math.round(p[3]*m.s),Math.round(p[4]*m.s),Math.round(p[5]*m.s),p[6]]).filter(p=>p[0].toLowerCase().includes(qr)||p[1].toLowerCase().includes(qr));
+  chip(pr.length,PROMOS.length);
+  const tc=pr.reduce((a,p)=>a+p[4],0),ti=pr.reduce((a,p)=>a+p[5],0);
+  R.innerHTML=`
+  <section class="grid grid-cols-2 lg:grid-cols-5 gap-3">${kpi('Bonus Cost',fM(m.bn),-2.9,'Budget: '+fM(350000*m.s))+kpi('Bonus % of GGR',fP(m.bn/m.gr*100),-1.8,'Target ≤ 20%','text-emerald-700')+kpi('Incremental Rev.',fM(1270000*m.s),16.4,'Lift vs control')+kpi('Promo ROI','3.74x',9.2,'Affiliate: 4.15x','text-emerald-700')+kpi('Offers Claimed',fI(88420*m.s),11.7,'Avg uptake 43.4%')}</section>
+  <section class="grid grid-cols-1 xl:grid-cols-12 gap-4"><div class="xl:col-span-8 card p-5"><h2 class="text-[13px] font-bold uppercase text-[#0c2340] mb-3">Incremental Revenue vs Bonus Cost</h2><div class="h-[240px]"><canvas id="pmB"></canvas></div></div><div class="xl:col-span-4 card p-5"><h2 class="text-[13px] font-bold uppercase text-[#0c2340] mb-3">Bonus Spend Share</h2><div class="h-[205px]"><canvas id="pmD"></canvas></div></div></section>
+  <section class="card p-5"><h2 class="text-[13px] font-bold uppercase text-[#0c2340] mb-3">Campaign Performance &amp; Incremental Profitability</h2>${tbl('<th class="py-2.5 px-3">Campaign</th><th class="py-2.5 px-3">Type</th><th class="py-2.5 px-3 text-right">Claimed</th><th class="py-2.5 px-3 text-right">Uptake</th><th class="py-2.5 px-3 text-right">Bonus Cost</th><th class="py-2.5 px-3 text-right">Inc. Rev.</th><th class="py-2.5 px-3 text-right">Net Profit</th><th class="py-2.5 px-3 text-right">ROI</th><th class="py-2.5 px-3 text-center">Status</th>',pr.map(p=>`<tr class="hover:bg-[#f6f9ff] ${p[1]==='Affiliate'?'bg-amber-50/40':''}"><td class="py-2.5 px-3 font-semibold">${p[0]}</td><td class="py-2.5 px-3">${p[1]}</td><td class="py-2.5 px-3 text-right tabular-nums">${fI(p[3])}</td><td class="py-2.5 px-3 text-right tabular-nums">${fP(p[3]/p[2]*100)}</td><td class="py-2.5 px-3 text-right tabular-nums">${fM(p[4])}</td><td class="py-2.5 px-3 text-right font-semibold tabular-nums">${fM(p[5])}</td><td class="py-2.5 px-3 text-right font-semibold text-emerald-700 tabular-nums">${fM(p[5]-p[4])}</td><td class="py-2.5 px-3 text-right font-bold text-emerald-600">${(p[5]/p[4]).toFixed(2)}x</td><td class="py-2.5 px-3 text-center">${pill(p[6])}</td></tr>`).join('')||'<tr><td colspan="9" class="py-6 text-center">No matches</td></tr>',pr.length?`<tr><td colspan="4" class="py-2.5 px-3">Total</td><td class="py-2.5 px-3 text-right">${fM(tc)}</td><td class="py-2.5 px-3 text-right">${fM(ti)}</td><td class="py-2.5 px-3 text-right">${fM(ti-tc)}</td><td class="py-2.5 px-3 text-right">${(ti/tc).toFixed(2)}x</td><td></td></tr>`:'')}</section>`;
+  const src=pr.length?pr:PROMOS;
+  mkC('pmB',{type:'bar',data:{labels:src.map(p=>p[1]),datasets:[{label:'Inc. Rev',data:src.map(p=>p[5]),backgroundColor:'#2563eb',borderRadius:6},{label:'Bonus Cost',data:src.map(p=>p[4]),backgroundColor:'#f59e0b',borderRadius:6}]},options:{responsive:true,maintainAspectRatio:false,scales:{y:{ticks:{callback:fM}}}}});
+  mkC('pmD',{type:'doughnut',data:{labels:src.map(p=>p[1]),datasets:[{data:src.map(p=>p[4]),backgroundColor:['#f59e0b','#2563eb','#10b981','#7c4dff','#0ea5e9','#94a3b8'],borderWidth:2,borderColor:'#fff'}]},options:{responsive:true,maintainAspectRatio:false,cutout:'56%',plugins:{legend:{position:'bottom',labels:{boxWidth:9,font:{size:10}}}}}});
+},
+
+states(R){
+  const m=getSum(),qr=q.trim().toLowerCase(),st=STATES.map(s=>[s[0],s[1],s[2],Math.round(s[3]*m.s),Math.round(s[4]*m.s),Math.round(s[5]*m.s),Math.round(s[6]*m.s),s[7],Math.round(s[8]*m.s)]).filter(s=>s[0].toLowerCase().includes(qr)||s[2].toLowerCase().includes(qr)||s[1].toLowerCase().includes(qr));
+  chip(st.length,STATES.length);
+  R.innerHTML=`
+  <section class="grid grid-cols-2 lg:grid-cols-5 gap-3">${kpi('Eligible States','8 Live',null,'TX, FL, NY, CA, IL, PA, NJ, OH','text-emerald-700')+kpi('Top Market','Texas (TX)',15.8,fM(1128000*m.s))+kpi('Tracked State Rev.',fM(4752000*m.s),13.4,'Top 10 matrix')+kpi('Avg. Hold Rate','31.92%',-1.1,'31.0% – 32.7%')+kpi('Pending / Restr.','1 / 1',null,'MI pending · WA blocked','text-amber-700')}</section>
+  <section class="grid grid-cols-1 xl:grid-cols-12 gap-4"><div class="xl:col-span-8 card p-5"><h2 class="text-[13px] font-bold uppercase text-[#0c2340] mb-3">Revenue &amp; GGR by Active State</h2><div class="h-[235px]"><canvas id="stB"></canvas></div></div><div class="xl:col-span-4 card p-5 space-y-2.5 flex flex-col justify-center"><h2 class="text-[13px] font-bold uppercase text-[#0c2340] mb-1">Eligibility Summary</h2><div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 flex justify-between"><div><strong class="text-emerald-900 text-[12px]">Eligible — Live</strong><span class="block text-[10.5px] text-emerald-700">8 active US markets</span></div><span class="text-[22px] font-extrabold text-emerald-700">8</span></div><div class="p-3 rounded-xl bg-amber-50 border border-amber-200 flex justify-between"><div><strong class="text-amber-900 text-[12px]">Pending</strong><span class="block text-[10.5px] text-amber-700">Michigan (soft launch)</span></div><span class="text-[22px] font-extrabold text-amber-700">1</span></div><div class="p-3 rounded-xl bg-rose-50 border border-rose-200 flex justify-between"><div><strong class="text-rose-900 text-[12px]">Restricted</strong><span class="block text-[10.5px] text-rose-700">Washington (blocked)</span></div><span class="text-[22px] font-extrabold text-rose-700">1</span></div></div></section>
+  <section class="card p-5"><h2 class="text-[13px] font-bold uppercase text-[#0c2340] mb-3">Geographic Profitability &amp; Eligibility Matrix</h2>${tbl('<th class="py-2.5 px-3">State</th><th class="py-2.5 px-3 text-center">Eligibility</th><th class="py-2.5 px-3 text-right">Sign Ups</th><th class="py-2.5 px-3 text-right">FTDs</th><th class="py-2.5 px-3 text-right">Purchase Rev.</th><th class="py-2.5 px-3 text-right">GGR</th><th class="py-2.5 px-3 text-right">Hold %</th><th class="py-2.5 px-3 text-right">Mktg Spend</th><th class="py-2.5 px-3 text-right">ROI</th>',st.map(s=>`<tr class="hover:bg-[#f6f9ff]"><td class="py-2.5 px-3 font-semibold">${s[0]} <span class="text-[#94a3b8]">${s[1]}</span></td><td class="py-2.5 px-3 text-center">${pill(s[2])}</td><td class="py-2.5 px-3 text-right tabular-nums">${fI(s[3])}</td><td class="py-2.5 px-3 text-right tabular-nums">${fI(s[4])}</td><td class="py-2.5 px-3 text-right font-semibold tabular-nums">${fM(s[5])}</td><td class="py-2.5 px-3 text-right tabular-nums">${fM(s[6])}</td><td class="py-2.5 px-3 text-right tabular-nums">${s[7]?fP(s[7]):'—'}</td><td class="py-2.5 px-3 text-right tabular-nums">${fM(s[8])}</td><td class="py-2.5 px-3 text-right font-bold text-emerald-600">${s[8]?((s[5]/s[8]).toFixed(2)+'x'):'—'}</td></tr>`).join('')||'<tr><td colspan="9" class="py-6 text-center">No matches</td></tr>')}</section>`;
+  const lv=STATES.filter(s=>s[5]>0).slice(0,8);
+  mkC('stB',{type:'bar',data:{labels:lv.map(s=>s[1]),datasets:[{label:'Revenue',data:lv.map(s=>Math.round(s[5]*m.s)),backgroundColor:'#2563eb',borderRadius:6},{label:'GGR',data:lv.map(s=>Math.round(s[6]*m.s)),backgroundColor:'#10b981',borderRadius:6}]},options:{responsive:true,maintainAspectRatio:false,scales:{y:{ticks:{callback:fM}}}}});
+},
+
+games(R){
+  const m=getSum(),qr=q.trim().toLowerCase(),gs=GAMES.filter(g=>g[0].toLowerCase().includes(qr)||g[1].toLowerCase().includes(qr)||g[2].toLowerCase().includes(qr));
+  chip(gs.length,GAMES.length);
+  const pm={};GAMES.forEach(g=>pm[g[1]]=(pm[g[1]]||0)+g[8]*m.s);const pv=Object.entries(pm).sort((a,b)=>b[1]-a[1]);
+  const tw=GAMES.reduce((a,g)=>a+g[7]*m.s,0),tg=GAMES.reduce((a,g)=>a+g[8]*m.s,0),ts=GAMES.reduce((a,g)=>a+g[5]*m.s,0);
+  R.innerHTML=`
+  <section class="grid grid-cols-2 lg:grid-cols-5 gap-3">${kpi('Total GGR',fM(tg),14.8,'Hold: '+fP(tg/tw*100,2),'text-emerald-700')+kpi('Total Handle',fM(tw),11.2,'8 featured games')+kpi('Actual RTP','95.93%',-.07,'Favorable variance')+kpi('Target RTP','96.00%',null,'Weighted avg.')+kpi('Sessions',fC(ts),16.5,'GGR/sess: '+fM(tg/ts,0))}</section>
+  <section class="grid grid-cols-1 xl:grid-cols-12 gap-4"><div class="xl:col-span-6 card p-5"><h2 class="text-[13px] font-bold uppercase text-[#0c2340] mb-3">GGR by Provider</h2><div class="h-[230px]"><canvas id="pvB"></canvas></div></div><div class="xl:col-span-6 card p-5"><h2 class="text-[13px] font-bold uppercase text-[#0c2340] mb-3">Actual RTP vs Target RTP (%)</h2><div class="h-[230px]"><canvas id="rpB"></canvas></div></div></section>
+  <section class="card p-5"><h2 class="text-[13px] font-bold uppercase text-[#0c2340] mb-3">Game Performance Table</h2>${tbl('<th class="py-2.5 px-3">Game</th><th class="py-2.5 px-3">Provider</th><th class="py-2.5 px-3">Category</th><th class="py-2.5 px-3 text-right">Sessions</th><th class="py-2.5 px-3 text-right">Players</th><th class="py-2.5 px-3 text-right">Wagered</th><th class="py-2.5 px-3 text-right">GGR</th><th class="py-2.5 px-3 text-right">Actual RTP</th><th class="py-2.5 px-3 text-right">Target</th><th class="py-2.5 px-3 text-right">ROI</th>',gs.map(g=>`<tr class="hover:bg-[#f6f9ff]"><td class="py-2.5 px-3 font-semibold"><span class="inline-flex w-6 h-6 rounded text-white text-[10px] items-center justify-center mr-2" style="background:${g[3]}">${g[4]}</span>${g[0]}</td><td class="py-2.5 px-3">${g[1]}</td><td class="py-2.5 px-3 text-[#64748b]">${g[2]}</td><td class="py-2.5 px-3 text-right tabular-nums">${fI(g[5]*m.s)}</td><td class="py-2.5 px-3 text-right tabular-nums">${fI(g[6]*m.s)}</td><td class="py-2.5 px-3 text-right tabular-nums">${fM(g[7]*m.s)}</td><td class="py-2.5 px-3 text-right font-semibold tabular-nums">${fM(g[8]*m.s)}</td><td class="py-2.5 px-3 text-right font-semibold ${g[9]<=g[10]?'text-emerald-700':'text-amber-700'}">${g[9].toFixed(2)}%</td><td class="py-2.5 px-3 text-right text-[#64748b]">${g[10].toFixed(2)}%</td><td class="py-2.5 px-3 text-right font-bold text-emerald-600">${g[11].toFixed(2)}x</td></tr>`).join('')||'<tr><td colspan="10" class="py-6 text-center">No matches</td></tr>')}</section>`;
+  mkC('pvB',{type:'bar',data:{labels:pv.map(p=>p[0]),datasets:[{data:pv.map(p=>p[1]),backgroundColor:['#0c2340','#2563eb','#7c4dff','#10b981','#f59e0b'],borderRadius:6}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{callback:fM}}}}});
+  mkC('rpB',{type:'bar',data:{labels:GAMES.map(g=>g[4]),datasets:[{label:'Actual',data:GAMES.map(g=>g[9]),backgroundColor:'#2563eb',borderRadius:4},{label:'Target',data:GAMES.map(g=>g[10]),backgroundColor:'#cbd5e1',borderRadius:4}]},options:{responsive:true,maintainAspectRatio:false,scales:{y:{min:95,max:96.6,ticks:{callback:v=>v.toFixed(1)+'%'}}}}});
+},
+
+payments(R){
+  const m=getSum(),cf=CFG[rng],qr=q.trim().toLowerCase(),pm=PAY.filter(p=>p[0].toLowerCase().includes(qr)),al=ALERTS.filter(a=>a[0].toLowerCase().includes(qr)||a[5].toLowerCase().includes(qr));
+  chip(pm.length+al.length,PAY.length+ALERTS.length);
+  R.innerHTML=`
+  <section class="grid grid-cols-2 lg:grid-cols-5 gap-3">${kpi('Purchases Vol.',fM(m.pr),m.dl.pr,'Processed')+kpi('Redemptions',fM(m.rd),m.dl.rd,'Avg payout 18h')+kpi('Approval Rate','94.8%',1.2,'Target ≥ 94%','text-emerald-700')+kpi('Chargeback Rate','0.42%',-.08,'Limit < 0.90%','text-emerald-700')+kpi('Pending KYC','142',-8.4,'96% within SLA','text-amber-700')}</section>
+  <section class="grid grid-cols-1 xl:grid-cols-12 gap-4"><div class="xl:col-span-8 card p-5"><h2 class="text-[13px] font-bold uppercase text-[#0c2340] mb-3">Purchases vs Redemptions Flow</h2><div class="h-[230px]"><canvas id="pyL"></canvas></div></div><div class="xl:col-span-4 card p-5"><h2 class="text-[13px] font-bold uppercase text-[#0c2340] mb-3">Method Share</h2><div class="h-[205px]"><canvas id="pyD"></canvas></div></div></section>
+  <section class="card p-5"><h2 class="text-[13px] font-bold uppercase text-[#0c2340] mb-3">Payment Methods Performance</h2>${tbl('<th class="py-2.5 px-3">Method</th><th class="py-2.5 px-3 text-right">Volume</th><th class="py-2.5 px-3 text-right">Share</th><th class="py-2.5 px-3 text-right">Approval</th><th class="py-2.5 px-3">Settlement</th><th class="py-2.5 px-3 text-right">Fee %</th><th class="py-2.5 px-3 text-right">Chargeback</th><th class="py-2.5 px-3 text-center">Risk</th>',pm.map(p=>`<tr class="hover:bg-[#f6f9ff]"><td class="py-2.5 px-3 font-semibold"><span class="inline-block w-2.5 h-2.5 rounded-sm mr-2" style="background:${p[8]}"></span>${p[0]}</td><td class="py-2.5 px-3 text-right font-semibold tabular-nums">${fM(p[1]*m.s)}</td><td class="py-2.5 px-3 text-right">${p[2]}%</td><td class="py-2.5 px-3 text-right font-semibold text-emerald-700">${p[3]}%</td><td class="py-2.5 px-3 text-[#475569]">${p[4]}</td><td class="py-2.5 px-3 text-right">${p[5]}%</td><td class="py-2.5 px-3 text-right">${p[6]}%</td><td class="py-2.5 px-3 text-center">${pill(p[7])}</td></tr>`).join(''))}</section>
+  <section class="card p-5"><h2 class="text-[13px] font-bold uppercase text-[#0c2340] mb-3">Operational Risk &amp; Compliance Queue</h2>${tbl('<th class="py-2.5 px-3">Alert / Queue</th><th class="py-2.5 px-3 text-right">Cases</th><th class="py-2.5 px-3 text-right">At Risk</th><th class="py-2.5 px-3">SLA</th><th class="py-2.5 px-3">Owner</th><th class="py-2.5 px-3 text-center">Severity</th>',al.map(a=>`<tr class="hover:bg-[#f6f9ff]"><td class="py-2.5 px-3 font-semibold">${a[0]}</td><td class="py-2.5 px-3 text-right font-bold tabular-nums">${a[1]}</td><td class="py-2.5 px-3 text-right tabular-nums">${fM(a[2])}</td><td class="py-2.5 px-3 text-[#475569]">${a[3]}</td><td class="py-2.5 px-3 text-[#475569]">${a[4]}</td><td class="py-2.5 px-3 text-center">${pill(a[5])}</td></tr>`).join(''))}</section>`;
+  mkC('pyL',{type:'line',data:{labels:cf.dt,datasets:[{label:'Purchases',data:series(WV.rv,m.pr,0,cf.dt.length),borderColor:'#2563eb',backgroundColor:'rgba(37,99,235,.08)',fill:true,tension:.25,pointRadius:0},{label:'Redemptions',data:series(WV.rd,m.rd,0,cf.dt.length),borderColor:'#ef4444',backgroundColor:'rgba(239,68,68,.06)',fill:true,tension:.25,pointRadius:0}]},options:{responsive:true,maintainAspectRatio:false,scales:{y:{ticks:{callback:fM}}}}});
+  mkC('pyD',{type:'doughnut',data:{labels:PAY.map(p=>p[0]),datasets:[{data:PAY.map(p=>p[2]),backgroundColor:PAY.map(p=>p[8]),borderWidth:2,borderColor:'#fff'}]},options:{responsive:true,maintainAspectRatio:false,cutout:'56%',plugins:{legend:{position:'bottom',labels:{boxWidth:9,font:{size:10}}}}}});
+},
+
+finance(R){
+  const m=getSum(),qr=q.trim().toLowerCase(),pl=PNL.map(r=>[r[0],Math.round(r[1]*m.s),Math.round(r[2]*m.s),r[3],r[4],r[5]]).filter(r=>r[0].toLowerCase().includes(qr));
+  chip(pl.length,PNL.length);
+  R.innerHTML=`
+  <section class="grid grid-cols-2 lg:grid-cols-5 gap-3">${kpi('GGR',fM(m.gr),22.4,'Budget: '+fM(1750000*m.s),'text-emerald-700')+kpi('Net Revenue (NGR)',fM(m.nr),19.5,'82.7% of GGR')+kpi('EBITDA',fM(m.eb),57.0,'26.4% margin','text-emerald-700')+kpi('Budget Variance','+'+fM(188000*m.s),57.0,'Ahead of plan','text-emerald-700')+kpi('Ending Cash','$10.50M',10.8,'+$1.02M / mo')}</section>
+  <section class="grid grid-cols-1 xl:grid-cols-12 gap-4"><div class="xl:col-span-8 card p-5"><h2 class="text-[13px] font-bold uppercase text-[#0c2340] mb-3">Actual vs Budget Comparison</h2><div class="h-[240px]"><canvas id="fnB"></canvas></div></div><div class="xl:col-span-4 card p-5 flex flex-col justify-center"><h2 class="text-[13px] font-bold uppercase text-[#0c2340] mb-3">Investor Returns &amp; Unit Economics</h2><div class="grid grid-cols-2 gap-3">${[['LTV : CAC','4.6x','Target > 3.0x'],['CAC Payback','2.4 mo','Down -0.3m'],['EBITDA Margin','26.4%','vs 18.9% budget'],['Implied MOIC','2.8x','Profitable']].map(([l,v,s])=>`<div class="p-3 rounded-xl bg-[#f8fafd] border border-[#e4e9f2]"><span class="block text-[10px] font-bold uppercase text-[#64748b]">${l}</span><span class="block text-[20px] font-extrabold text-[#0c2340] tabular-nums">${v}</span><span class="text-[10.5px] text-emerald-600 font-semibold">${s}</span></div>`).join('')}</div></div></section>
+  <section class="card p-5"><h2 class="text-[13px] font-bold uppercase text-[#0c2340] mb-3">P&amp;L Statement — Actual vs Budget</h2>${tbl('<th class="py-2.5 px-3">Line Item</th><th class="py-2.5 px-3 text-right">Actual</th><th class="py-2.5 px-3 text-right">Budget</th><th class="py-2.5 px-3 text-right">Var ($)</th><th class="py-2.5 px-3 text-right">Var (%)</th><th class="py-2.5 px-3 text-right">% GGR</th>',pl.map(r=>{const va=r[1]-r[2],vp=va/Math.abs(r[2])*100;return`<tr class="${r[5]?'bg-[#f1f5fb]':'hover:bg-[#f6f9ff]'}"><td class="py-2.5 px-3 ${r[3]?'pl-7 text-[#475569]':'text-[#0c2340]'} ${r[4]?'font-bold':'font-medium'}">${r[0]}</td><td class="py-2.5 px-3 text-right tabular-nums ${r[4]?'font-bold':''}">${fM(r[1])}</td><td class="py-2.5 px-3 text-right tabular-nums text-[#64748b]">${fM(r[2])}</td><td class="py-2.5 px-3 text-right tabular-nums font-semibold ${va>=0?'text-emerald-600':'text-rose-600'}">${va>=0?'+':''}${fM(va)}</td><td class="py-2.5 px-3 text-right tabular-nums ${va>=0?'text-emerald-600':'text-rose-600'}">${vp>=0?'+':''}${vp.toFixed(1)}%</td><td class="py-2.5 px-3 text-right tabular-nums text-[#64748b]">${fP(Math.abs(r[1])/m.gr*100)}</td></tr>`}).join(''))}<p class="text-[11px] text-[#64748b] mt-2">* ROAS basis uses total acquisition spend (${fM(m.co)} = ${m.roi.toFixed(2)}x); P&amp;L recognizes in-month amortized expense.</p></section>
+  <section class="card p-5"><h2 class="text-[13px] font-bold uppercase text-[#0c2340] mb-3">Monthly Cash Flow Summary</h2>${tbl('<th class="py-2.5 px-3">Month</th><th class="py-2.5 px-3 text-right">Cash In</th><th class="py-2.5 px-3 text-right">Redemptions</th><th class="py-2.5 px-3 text-right">Mktg &amp; Affil.</th><th class="py-2.5 px-3 text-right">OpEx</th><th class="py-2.5 px-3 text-right">Net Flow</th><th class="py-2.5 px-3 text-right">Ending Cash</th>',CF.map(c=>`<tr><td class="py-2.5 px-3 font-semibold">${c[0]}</td><td class="py-2.5 px-3 text-right tabular-nums">${fM(c[1])}</td><td class="py-2.5 px-3 text-right tabular-nums">${fM(c[2])}</td><td class="py-2.5 px-3 text-right tabular-nums">${fM(c[3])}</td><td class="py-2.5 px-3 text-right tabular-nums">${fM(c[4])}</td><td class="py-2.5 px-3 text-right font-bold text-emerald-700">+${fM(c[5])}</td><td class="py-2.5 px-3 text-right font-bold text-[#0c2340]">${fM(c[6])}</td></tr>`).join(''))}</section>`;
+  const br=[['GGR',m.gr,1750000*m.s],['Bonuses',340000*m.s,350000*m.s],['NGR',m.nr,1400000*m.s],['Marketing',680000*m.s,660000*m.s],['OpEx',258000*m.s,250000*m.s],['EBITDA',m.eb,330000*m.s]];
+  mkC('fnB',{type:'bar',data:{labels:br.map(x=>x[0]),datasets:[{label:'Actual',data:br.map(x=>x[1]),backgroundColor:'#0c2340',borderRadius:6},{label:'Budget',data:br.map(x=>x[2]),backgroundColor:'#cbd5e1',borderRadius:6}]},options:{responsive:true,maintainAspectRatio:false,scales:{y:{ticks:{callback:fM}}}}});
+}
+};
+
+function drawNav(){
+  $('sNav').innerHTML=NAV.map(([id,t,s,,d])=>`<button data-v="${id}" class="navbtn ${view===id?'active':'text-[#334155]'} w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-left"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="${d}"/></svg><div class="min-w-0"><span class="block text-[12px] font-semibold truncate">${t}</span><span class="nsub block text-[9.5px] text-[#64748b] truncate">${s}</span></div></button>`).join('');
+  document.querySelectorAll('.navbtn').forEach(b=>b.onclick=()=>{go(b.dataset.v);shut()});
+}
+function draw(){
+  clr();const i=NAV.findIndex(x=>x[0]===view),it=NAV[i],cf=CFG[rng];
+  $('pTitle').textContent=it[1];$('pSub').textContent=it[2];$('qIn').placeholder=it[3];
+  $('dLbl').textContent=cf.lbl;$('cmpLbl').textContent=cf.cmp;$('vBadge').textContent=`Dashboard ${i+1} of 8`;
+  const R=$('root');VIEWS[view](R);
+  R.querySelectorAll('.ttab').forEach(b=>b.onclick=()=>{tTab=b.dataset.tab;draw()});
+  R.querySelectorAll('.dnt').forEach(b=>b.onclick=()=>{dnM=b.dataset.dn;draw()});
+  R.querySelectorAll('.trt').forEach(b=>b.onclick=()=>{trM=b.dataset.tr;draw()});
+  R.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>go(b.dataset.j));
+  R.querySelectorAll('th.sort').forEach(t=>t.onclick=()=>{const k=t.dataset.s;srt=srt.k===k?{k,d:srt.d==='asc'?'desc':'asc'}:{k,d:k==='n'?'asc':'desc'};draw()});
+}
+function go(v){view=v;q='';$('qIn').value='';$('qClr').classList.add('hidden');drawNav();draw();scrollTo({top:0,behavior:'smooth'})}
+const shut=()=>{$('sidebar').classList.remove('open');$('overlay').classList.add('hidden')};
+
+$('qIn').oninput=e=>{q=e.target.value;$('qClr').classList.toggle('hidden',!q.trim());draw()};
+$('qClr').onclick=()=>{q='';$('qIn').value='';$('qClr').classList.add('hidden');draw()};
+$('dBtn').onclick=e=>{e.stopPropagation();$('dMenu').classList.toggle('hidden')};
+document.querySelectorAll('.ropt').forEach(o=>o.onclick=()=>{
+  rng=o.dataset.r;
+  document.querySelectorAll('.ropt').forEach(x=>{const a=x===o;x.classList.toggle('bg-[#eff6ff]',a);x.classList.toggle('font-semibold',a);x.classList.toggle('text-[#2563eb]',a)});
+  $('dMenu').classList.add('hidden');draw();
+});
+document.onclick=()=>$('dMenu').classList.add('hidden');
+$('openSB').onclick=()=>{$('sidebar').classList.add('open');$('overlay').classList.remove('hidden')};
+$('closeSB').onclick=$('overlay').onclick=shut;
+drawNav();draw();
+</script>
 </body>
-
 </html>
