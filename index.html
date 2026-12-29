@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-<title>Brand Pulse — Management Reporting System (v3.4)</title>
+<title>Brand Pulse — Management Reporting System (v3.5)</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
@@ -250,13 +250,13 @@ overview(R){
   const m=getSum(),ch=getCh(),cf=CFG[rng],ct=chTable(ch),isR=dnM==='rev',dv=ch.map(c=>isR?c.r:c.l),dt=dv.reduce((a,b)=>a+b,0),rrF=m.rrF;
   chip(ct.n,ch.length);
   const ks=[
-   ['sp0','Sign Ups',fI(m.su),m.dl.su,'#0284c7',WV.su,'',`KPI: ${fC(m.tg.su)}`,`RR: ${fC(m.su*rrF)}`,`${fC(m.su/m.el)}/day`],
-   ['sp1','FTP / FTD',fI(m.ft),m.dl.ft,'#0d9488',WV.ft,'',`KPI: ${fC(m.tg.ft)}`,`RR: ${fC(m.ft*rrF)}`,`${fC(m.ft/m.el)}/day`],
-   ['sp2','Purchase Rev.',fM(m.pr),m.dl.pr,'#2563eb',WV.rv,'',`KPI: ${fM(m.tg.pr)}`,`RR: ${fM(m.pr*rrF)}`,`${fM(m.pr/m.el)}/day`],
-   ['sp3','Redeems',fM(m.rd),m.dl.rd,'#0284c7',WV.rd,'',`KPI: ${fM(m.tg.rd)}`,`RR: ${fM(m.rd*rrF)}`,`${fM(m.rd/m.el)}/day`],
-   ['sp4','Gross Revenue',fM(m.gr),m.dl.gr,'#059669',WV.rv,'text-emerald-700',`KPI: ${fM(m.tg.gr)}`,`RR: ${fM(m.gr*rrF)}`,`${fM(m.gr/m.el)}/day`],
-   ['sp5','Hold Rate %',fP(m.hr,2),m.dl.hr,'#e11d48',WV.hr,'',`KPI: ${fP(m.tg.hr,1)}`,`RR: ${fP(m.hr,1)}`,'Current pace'],
-   ['sp6','ROI (ROAS)',m.roi.toFixed(1)+'x',m.dl.roi,'#0c2340',WV.ro,'',`KPI: ${m.tg.roi.toFixed(1)}x`,`RR: ${m.roi.toFixed(1)}x`,'Current pace']
+   ['sp0','Sign Ups',fI(m.su),m.dl.su,'#0284c7',WV.su,'',`KPI: ${fC(m.tg.su)}`,`RR: ${fC(m.su*rrF)}`,`${fC(m.su/m.el)}/day`,m.su*rrF<m.tg.su],
+   ['sp1','FTP / FTD',fI(m.ft),m.dl.ft,'#0d9488',WV.ft,'',`KPI: ${fC(m.tg.ft)}`,`RR: ${fC(m.ft*rrF)}`,`${fC(m.ft/m.el)}/day`,m.ft*rrF<m.tg.ft],
+   ['sp2','Purchase Rev.',fM(m.pr),m.dl.pr,'#2563eb',WV.rv,'',`KPI: ${fM(m.tg.pr)}`,`RR: ${fM(m.pr*rrF)}`,`${fM(m.pr/m.el)}/day`,m.pr*rrF<m.tg.pr],
+   ['sp3','Redeems',fM(m.rd),m.dl.rd,'#0284c7',WV.rd,'',`KPI: ${fM(m.tg.rd)}`,`RR: ${fM(m.rd*rrF)}`,`${fM(m.rd/m.el)}/day`,m.rd*rrF<m.tg.rd],
+   ['sp4','Gross Revenue',fM(m.gr),m.dl.gr,'#059669',WV.rv,'text-emerald-700',`KPI: ${fM(m.tg.gr)}`,`RR: ${fM(m.gr*rrF)}`,`${fM(m.gr/m.el)}/day`,m.gr*rrF<m.tg.gr],
+   ['sp5','Hold Rate %',fP(m.hr,2),m.dl.hr,'#e11d48',WV.hr,'',`KPI: ${fP(m.tg.hr,1)}`,`RR: ${fP(m.hr,1)}`,'Current pace',m.hr<m.tg.hr],
+   ['sp6','ROI (ROAS)',m.roi.toFixed(1)+'x',m.dl.roi,'#0c2340',WV.ro,'',`KPI: ${m.tg.roi.toFixed(1)}x`,`RR: ${m.roi.toFixed(1)}x`,'Current pace',m.roi<m.tg.roi]
   ];
   const fn=[
    ['Sign Ups',fI(m.su),'—','100%','polygon(0 0,100% 0,91% 100%,9% 100%)','#dbeafe','#1d4ed8',fP(m.ft/m.su*100),'U'],
@@ -272,7 +272,7 @@ overview(R){
       <span class="text-[10.5px] font-bold uppercase tracking-wider text-[#64748b]">Current Performance</span>
       <span class="text-[10px] font-semibold text-[#2563eb] bg-[#eff6ff] border border-[#dbeafe] px-2 py-0.5 rounded-full tabular-nums">Day ${m.el} of ${m.tot} · ${fP(m.el/m.tot*100)} elapsed</span>
     </div>
-    <div class="grid grid-cols-2 sm:grid-cols-4 xl:grid-cols-7 gap-3">${ks.map(([id,l,v,d,,,vc,kpv,rrv,tip])=>`<div class="card px-3 pt-3 pb-2 flex flex-col justify-between"><div class="text-center"><span class="block text-[9.5px] font-bold uppercase tracking-wide text-[#475569]">${l}</span><span class="block text-[21px] font-extrabold ${vc||'text-[#0c2340]'} tabular-nums mt-1 leading-none">${v}</span><div class="mt-1">${dlt(d)}</div></div><div class="h-[30px] mt-1.5"><canvas id="${id}"></canvas></div><div class="mt-1 pt-1.5 border-t border-[#f1f5f9] flex items-center justify-between gap-1 text-[9px] tabular-nums whitespace-nowrap"><span class="font-medium text-[#64748b]">${kpv}</span><span title="Daily pace: ${tip}" class="font-semibold text-[#2563eb] text-right">${rrv}</span></div></div>`).join('')}</div>
+    <div class="grid grid-cols-2 sm:grid-cols-4 xl:grid-cols-7 gap-3">${ks.map(([id,l,v,d,,,vc,kpv,rrv,tip,low])=>`<div class="card px-3 pt-3 pb-2 flex flex-col justify-between"><div class="text-center"><span class="block text-[9.5px] font-bold uppercase tracking-wide text-[#475569]">${l}</span><span class="block text-[21px] font-extrabold ${vc||'text-[#0c2340]'} tabular-nums mt-1 leading-none">${v}</span><div class="mt-1">${dlt(d)}</div></div><div class="h-[30px] mt-1.5"><canvas id="${id}"></canvas></div><div class="mt-1 pt-1.5 border-t border-[#f1f5f9] flex items-center justify-between gap-1 text-[9px] tabular-nums whitespace-nowrap"><span class="font-medium text-[#64748b]">${kpv}</span><span title="Daily pace: ${tip}" class="font-semibold ${low?'text-rose-600':'text-[#0f172a]'} text-right">${rrv}</span></div></div>`).join('')}</div>
   </section>
   <section class="grid grid-cols-1 xl:grid-cols-12 gap-4">
     <div class="xl:col-span-5 card p-5 flex flex-col"><div class="grid grid-cols-12 mb-3 text-[11px] font-bold uppercase text-[#64748b]"><span class="col-span-7 text-[13px] text-[#0c2340]">Conversion Funnel</span><span class="col-span-2 text-right">Count</span><span class="col-span-3 text-right">Conv.</span></div><div class="space-y-1 my-auto">${fn.map((x,i)=>`<div class="grid grid-cols-12 items-center gap-2"><div class="col-span-7 flex items-center gap-2.5"><div class="w-[96px] shrink-0"><div class="fs h-8 font-extrabold text-[11px] ${x[8]==='$'?'rounded-xl':''}" style="width:${x[3]};background:${x[5]};color:${x[6]};clip-path:${x[4]}">${x[8]}</div></div><span class="text-[12px] font-semibold text-[#1e293b]">${x[0]}</span></div><span class="col-span-2 text-right text-[12px] font-bold tabular-nums">${x[1]}</span><span class="col-span-3 text-right text-[11.5px] font-semibold text-[#475569] tabular-nums">${x[2]}</span></div>${i<4?`<div class="grid grid-cols-12"><div class="col-span-7 flex items-center gap-2.5"><span class="w-[96px] text-center text-[#64748b] text-[10px]">↓</span>${x[7]?`<span class="text-[10px] font-bold bg-[#f1f5fb] px-1.5 rounded">${x[7]}</span>`:''}</div></div>`:''}`).join('')}</div></div>
